@@ -6,15 +6,22 @@ import { VERSION } from './version'
 
 /** Runs away from the page, so animations stay smooth. Browsers shrink photos in their own ways, so every step is
  *  written out here to give the same numbers as model/crop_pets.py and model/common.py. */
-const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], CUT = 320, CROP = 256, SIZE = 224
+const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], CUT = 320, CROP = 256, SIZE = 224, BYTES = 28_080_000 // both model files together, for the percentage only
 type Pixels = { w: number; h: number; c: number; d: Float32Array }
 let ready: Promise<{ cutter: ort.InferenceSession; model: ort.InferenceSession }> | null = null
 const load = () => ready ??= (async () => {
   ort.env.wasm.wasmPaths = { mjs: engine, wasm } // extra threads must start the engine's own file; bundled, they would start a copy of this one and hang
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1
-  const open = (u: string) => ort.InferenceSession.create(u, { executionProviders: ['wasm'] })
+  let got = 0, said = -1
+  const open = async (u: string) => { // read in pieces, so the page can show how far the download is
+    const r = await fetch(u); if (!r.ok || !r.body) throw new Error(`Could not load ${u}`)
+    const parts: Uint8Array[] = []; let n = 0
+    for (const from = r.body.getReader(); ;) { const { done, value } = await from.read(); if (done) break; parts.push(value); n += value.length; got += value.length; const p = Math.min(99, Math.floor(got / BYTES * 100)); if (p > said) { said = p; postMessage({ loaded: p / 100 }) } }
+    const all = new Uint8Array(n); let at = 0; for (const p of parts) { all.set(p, at); at += p.length }
+    return ort.InferenceSession.create(all, { executionProviders: ['wasm'] })
+  }
   const [cutter, model] = await Promise.all([open('/models/find-animal.onnx'), open(`/models/photo-check.onnx?v=${VERSION}`)])
-  return { cutter, model }
+  postMessage({ loaded: 1 }); return { cutter, model }
 })().catch(e => { ready = null; throw e })
 
 function pixels(img: ImageBitmap): Pixels {

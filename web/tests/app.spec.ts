@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 const demo = (f: string) => `public/demo/${f}`
 const sample = (k: number) => demo(JSON.parse(readFileSync(demo('samples.json'), 'utf8'))[k].photo.split('/').pop())
-const top = (page: Page) => page.locator('.versus-info h2'), slow = { timeout: 40_000 }
+const top = (page: Page) => page.locator('.versus-info h2'), note = (page: Page) => page.locator('.toast'), slow = { timeout: 40_000 }
 
 test('website fingerprints match the ones made in Python', async ({ page }) => {
   test.skip(!!process.env.SITE, 'reads the source files, so it needs the development server')
@@ -54,18 +54,28 @@ test('an owner adds a pet, reports it missing, and a finder finds it', async ({ 
   await page.goto('/#/pets'); await page.setInputFiles('input[type=file] >> nth=0', sample(4))
   await expect(page.getByRole('button', { name: 'Remove photo 1' })).toBeVisible(slow)
   await page.getByLabel('Name').fill('Domino'); await expect(page.locator('.tag h2')).toHaveText('Domino')
-  await page.getByText('Dog', { exact: true }).click(); await page.getByRole('button', { name: 'Save pet' }).click()
+  await page.getByText('Dog', { exact: true }).click(); await page.getByRole('button', { name: 'Save pet' }).click(); await expect(note(page)).toContainText('Domino is saved')
   await page.getByRole('button', { name: 'Report missing' }).click(); await expect(page.getByRole('heading', { name: 'Domino is missing' })).toBeVisible()
+  await expect(note(page)).toContainText('Only this browser can find Domino so far'); await note(page).getByRole('link', { name: 'Sign in' }).click(); await expect(page.getByLabel('Email')).toBeFocused()
   await page.reload(); await expect(page.getByRole('heading', { name: 'Domino is missing' })).toBeVisible()
   await page.goto('/#/check?sample=4'); await expect(top(page)).toHaveText('Domino', slow)
+})
+
+test('Sign in in the menu leads straight to the email box, from any page', async ({ page }) => {
+  for (const r of ['', 'check', 'pets']) { await page.goto('/#/' + r); await page.locator('.bar').getByRole('link', { name: 'Sign in' }).click(); await expect(page.getByLabel('Email')).toBeFocused(); await expect(page.getByLabel('Email')).toBeInViewport() }
+})
+
+test('the first check shows how far the download is', async ({ page }) => {
+  await page.route('**/photo-check.onnx*', async r => { await new Promise(f => setTimeout(f, 4000)); await r.continue() })
+  await page.goto('/#/check?sample=0'); await expect(page.locator('.steps .num')).toHaveText(/^[1-9]\d?%$/, slow); await expect(top(page)).toHaveText('Mimi', slow)
 })
 
 test('membership is clearly simulated and can be cancelled', async ({ page }) => {
   await page.goto('/#/join'); await expect(page.getByText('Simulated payment')).toBeVisible()
   await page.getByText('Vet care for injured strays').click(); await expect(page.locator('.paper-for')).toHaveText('For Vet care for injured strays')
   await page.getByRole('button', { name: 'Start membership' }).click()
-  await expect(page.getByText('No money moved')).toBeVisible(); await expect(page.locator('.paper')).toContainText('RM9.00')
-  await page.getByRole('button', { name: 'Cancel membership' }).click(); await expect(page.getByRole('button', { name: 'Start membership' })).toBeVisible()
+  await expect(page.getByText('No money moved')).toBeInViewport(); await expect(page.locator('.paper')).toContainText('RM9.00')
+  await page.getByRole('button', { name: 'Cancel membership' }).click(); await expect(page.getByRole('button', { name: 'Start membership' })).toBeVisible(); await expect(note(page)).toContainText('Membership cancelled')
   await page.locator('#owners').fill('200'); await expect(page.locator('.big output')).toHaveText('RM1,800')
 })
 
@@ -94,8 +104,9 @@ test('with reduced motion everything is shown at once', async ({ page }) => {
 
 test('no page is wider than the screen and errors stay out of the console', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
-  for (const r of ['', 'check', 'pets', 'join', 'how']) for (const w of [320, 390, 768, 1440]) {
+  for (const r of ['', 'check', 'pets', 'join', 'how']) for (const w of [320, 360, 390, 412, 768, 1440]) {
     await page.setViewportSize({ width: w, height: 800 }); await page.goto('/#/' + r); await page.waitForTimeout(150)
+    expect((await page.locator('.bar').boundingBox())!.height, `menu at ${w} is at most two rows`).toBeLessThan(120)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${r || 'home'} at ${w}`).toBeLessThanOrEqual(0)
   }
   expect(errors).toEqual([])

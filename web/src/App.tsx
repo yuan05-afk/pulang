@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { morph } from './lib/motion'
-import { openAccount } from './lib/store'
+import { Notice } from './lib/notice'
+import { openAccount, useStore } from './lib/store'
 import Home from './pages/Home'
 import Check from './pages/Check'
 import MyPets from './pages/MyPets'
@@ -22,6 +23,12 @@ function Menu({ at }: { at: Route }) {
     {LINKS.map(([k, t]) => <a key={k} data-k={k} href={`#/${k}`} aria-current={at === k ? 'page' : undefined} onPointerEnter={() => setOver(k)}>{t}</a>)}</nav>
 }
 
+/** Shows on every page whether you are signed in. */
+function Me() {
+  const { email, ready } = useStore()
+  return email ? <a className="me in" href="#/pets" aria-label={`Your pets. Signed in as ${email}`} title={`Signed in as ${email}`}><span>{email[0].toUpperCase()}</span></a> : <a className="me" href="#/pets?signin" data-wait={!ready || undefined}>Sign in</a>
+}
+
 export default function App() {
   const [at, setAt] = useState(route), main = useRef<HTMLElement>(null), now = useRef(at)
   useEffect(() => {
@@ -33,10 +40,11 @@ export default function App() {
   return <>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus() }}>Skip to content</a>
     <header className="bar">
-      <a className="logo" href="#/"><img src="/mark.svg" alt="" width="36" height="36" />Pulang</a>
+      <a className="logo" href="#/"><img src="/mark.svg" alt="" width="36" height="36" /><span>Pulang</span></a>
       <Menu at={at} />
-      <a className="btn small" href="#/check" aria-current={at === 'check' ? 'page' : undefined}>Check a photo</a>
+      <div className="bar-end"><Me /><a className="btn small" href="#/check" aria-current={at === 'check' ? 'page' : undefined}>Check a photo</a></div>
     </header>
+    <Notice />
     <main id="main" ref={main} tabIndex={-1}><Page key={at} /></main>
     <footer className="foot">
       <p className="foot-name">Pulang means “come home” in Malay.</p>

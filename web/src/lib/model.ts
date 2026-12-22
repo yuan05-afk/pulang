@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { api } from './store'
 import { VERSION } from './version'
 
@@ -11,12 +12,15 @@ type Meta = { dim: number; cuts: Record<Pet['kind'], Cut[]>; lead: Record<Pet['k
 
 export const about = (p: Pet) => [p.about, p.area].filter(Boolean).map(t => t.replace(/\.$/, '') + '.').join(' ')
 
-let worker: Worker | null = null, next = 0
+let worker: Worker | null = null, next = 0, loaded = 0
+const subs = new Set<() => void>()
+/** How much of the photo checker is here, from 0 to 1. */
+export const useProgress = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => loaded)
 const waiting = new Map<number, { ok: (v: Float32Array | null) => void; no: (e: Error) => void; step?: (s: Step) => void }>()
 function ask(img: ImageBitmap | null, step?: (s: Step) => void) {
   if (!worker) {
     worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
-    worker.onmessage = ({ data }) => { const w = waiting.get(data.id); if (!w) return; if (data.step) { w.step?.(data.step); return } waiting.delete(data.id); if (data.error) w.no(new Error(data.error)); else w.ok(data.vector) }
+    worker.onmessage = ({ data }) => { if (data.loaded !== undefined) { loaded = data.loaded; subs.forEach(f => f()); return } const w = waiting.get(data.id); if (!w) return; if (data.step) { w.step?.(data.step); return } waiting.delete(data.id); if (data.error) w.no(new Error(data.error)); else w.ok(data.vector) }
     worker.onerror = () => { waiting.forEach(w => w.no(new Error('The photo check stopped.'))); waiting.clear(); worker?.terminate(); worker = null }
   }
   const id = next++

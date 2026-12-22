@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePets, useSamples } from '../lib/hooks'
 import { Icon } from '../lib/icons'
-import { about, fingerprint, search, warmUp, type Match, type Step } from '../lib/model'
+import { about, fingerprint, search, useProgress, warmUp, type Match, type Step } from '../lib/model'
 import { morph, Rise, Talk } from '../lib/motion'
 import { openPhoto, shrink } from '../lib/photo'
 import { useStore } from '../lib/store'
@@ -12,7 +12,7 @@ const STEPS: [Step, string][] = [['load', 'Getting ready'], ['find', 'Finding th
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 export default function Check() {
-  const { mine } = useStore(), pets = usePets(), samples = useSamples(), input = useRef<HTMLInputElement>(null), title = useRef<HTMLHeadingElement>(null), run = useRef(0), asked = useRef(false)
+  const { mine } = useStore(), pets = usePets(), samples = useSamples(), input = useRef<HTMLInputElement>(null), title = useRef<HTMLHeadingElement>(null), run = useRef(0), asked = useRef(false), loaded = useProgress()
   const [view, setView] = useState<View>({ step: 'start' }), [error, setError] = useState(''), [over, setOver] = useState(false)
   useEffect(() => { warmUp() }, [])
   useEffect(() => { if (view.step === 'done' || view.step === 'sent') title.current?.focus() }, [view.step])
@@ -60,8 +60,8 @@ export default function Check() {
 
   if (view.step === 'busy') { const at = STEPS.findIndex(s => s[0] === view.now); return <section className="page scanning" aria-busy="true">
     <div className="scan"><Photo eager name="query" src={view.photo} alt="" /><span className="beam" aria-hidden="true" /></div>
-    <div role="status"><h1>Looking closely</h1><ol className="steps">{STEPS.map(([k, t], i) => <li key={k} data-state={i < at ? 'done' : i === at ? 'now' : 'next'}><span aria-hidden="true">{i < at && <Icon name="check" size={16} />}</span>{k === 'compare' ? `Comparing with ${pets.length + mine.length} pets` : t}</li>)}</ol>
-      <p className="quiet">The first check downloads the photo checker, about 29 MB. After that it is quick.</p></div>
+    <div role="status"><h1>Looking closely</h1><ol className="steps">{STEPS.map(([k, t], i) => <li key={k} data-state={i < at ? 'done' : i === at ? 'now' : 'next'}><span aria-hidden="true">{i < at && <Icon name="check" size={16} />}</span>{k === 'compare' ? `Comparing with ${pets.length + mine.length} pets` : t}{k === 'load' && i === at && loaded < 1 && <span className="num" aria-hidden="true">{Math.floor(loaded * 100)}%</span>}</li>)}</ol>
+      {at === 0 && loaded < 1 && <><div className="load" aria-hidden="true"><i style={{ transform: `scaleX(${loaded})` }} /></div><p className="quiet">The first check downloads the photo checker, about 29 MB. After that it takes a second or two.</p></>}</div>
   </section> }
 
   return <section className="page check">

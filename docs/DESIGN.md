@@ -32,3 +32,9 @@ Borrowed from yuanmariano.dev: panels stack while scrolling, words settle in, a 
 
 ## Words
 Plain, short, kind. The pets joke; the page never jokes about a lost pet. Say clearly when something is simulated.
+
+## Feedback
+Every action answers, where the person is looking.
+- Something finished: one short white message (`notify`) with a green tick. Top on laptops, bottom on phones. It says what changed and, when useful, what to do next. It leaves after 7 seconds and never covers a form.
+- Something failed: the reason and the next step. Next to the field if there is one, otherwise in a message that stays until it is closed.
+- Something is slow: the button says what it is doing, and long downloads show a percentage.

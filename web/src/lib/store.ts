@@ -21,8 +21,9 @@ function keep(next: Saved) {
 export const setMember = (member: Member | null) => keep({ ...saved, member })
 
 export async function api<T>(path: string, method = 'GET', send?: object): Promise<T> {
-  let r: Response; try { r = await fetch(`/api/${path}`, { method, body: send && JSON.stringify(send), headers: send && { 'Content-Type': 'application/json' } }) } catch { throw new Error('We could not reach Pulang. Check your connection and try again.') }
+  let r: Response; try { r = await fetch(`/api/${path}`, { method, body: send && JSON.stringify(send), headers: send && { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(25_000) }) } catch { throw new Error('We could not reach Pulang. Check your connection and try again.') }
   const data = await r.json().catch(() => null) as (T & { error?: string }) | null
+  if (r.status === 401 && account.email) { account = { email: null, ready: true, pets: [] }; tell(); throw new Error('You were signed out after a while. Please sign in again.') }
   if (!r.ok || !data) throw new Error(data?.error ?? 'Something went wrong on our side. Please try again.')
   return data
 }
@@ -35,11 +36,13 @@ export async function openAccount() {
   tell()
 }
 export const sendCode = (email: string) => api('session', 'POST', { email })
-/** Signs in and moves pets added on this device into the account. */
+/** Signs in and moves pets added on this device into the account. Says which pets moved, and which could not. */
 export async function signIn(email: string, code: string) {
-  const me = await api<{ email: string }>('session', 'POST', { email, code })
-  try { for (const m of [...saved.mine].reverse()) { await upload(m); keep({ ...saved, mine: saved.mine.filter(x => x !== m) }) } }
-  finally { account = { email: me.email, ready: true, pets: await fetchPets() }; tell() }
+  const me = await api<{ email: string }>('session', 'POST', { email, code }), moved: Mine[] = [], left: string[] = []; let reason = '', pets: Mine[]
+  for (const m of [...saved.mine].reverse()) try { await upload(m); keep({ ...saved, mine: saved.mine.filter(x => x !== m) }); moved.push(m) } catch (e) { left.push(m.pet.name); reason = (e as Error).message }
+  try { pets = await fetchPets() } catch { throw new Error('You’re signed in, but we could not load your pets. Please reload the page.') }
+  account = { email: me.email, ready: true, pets }; tell()
+  return { moved, left, reason, pets: pets.length }
 }
 export async function signOut() { await api('session', 'DELETE', {}); account = { email: null, ready: true, pets: [] }; tell() }
 
