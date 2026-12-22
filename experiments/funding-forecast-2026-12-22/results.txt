@@ -1,0 +1,19 @@
+memberships  10% / 50% / 90%: RM88 / RM142 / RM206
+gifts        10% / 50% / 90%: RM10 / RM25 / RM58
+fees         10% / 50% / 90%: RM10 / RM15 / RM21
+running      10% / 50% / 90%: RM15 / RM26 / RM39
+net          10% / 50% / 90%: RM75 / RM130 / RM195
+chance the month loses money: 0.0%
+users needed for one RM2,200 surgery a month (median): 16,931
+what moves the result most (rank correlation with net):
+  paying share                   +0.81
+  price (RM/month)               +0.32
+  thank-you gift (RM)            +0.26
+  share reunited through us      +0.26
+  running cost (RM)              -0.19
+  pets lost per 1,000 a month    +0.13
+still paying after 12 months, one-time donors: 24%
+still paying after 12 months, subscription apps: 28%
+still paying after 12 months, monthly donors: 71%
+sponsors     10% / 50% / 90%: RM6 / RM13 / RM27
+net with sponsors             RM89 / RM145 / RM211

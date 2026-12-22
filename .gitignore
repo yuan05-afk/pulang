@@ -1,0 +1,21 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Competition data, and photos used for testing by hand
+data/
+test-photos/
+web/public/demo/
+
+# Tools and output
+node_modules/
+dist/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.taste-skill/

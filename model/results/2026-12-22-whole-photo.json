@@ -1,0 +1,192 @@
+{
+ "cuts": {
+  "Dogs": [
+   {
+    "pets": 10,
+    "strong": 0.6379083395004272,
+    "min": 0.5353643298149109
+   },
+   {
+    "pets": 25,
+    "strong": 0.6806963086128235,
+    "min": 0.5991198420524597
+   },
+   {
+    "pets": 50,
+    "strong": 0.7164580225944519,
+    "min": 0.6439363956451416
+   },
+   {
+    "pets": 100,
+    "strong": 0.7377765774726868,
+    "min": 0.6705626249313354
+   },
+   {
+    "pets": 200,
+    "strong": 0.7621347308158875,
+    "min": 0.7028481364250183
+   },
+   {
+    "pets": 350,
+    "strong": 0.7796002626419067,
+    "min": 0.7245290875434875
+   }
+  ],
+  "Cats": [
+   {
+    "pets": 10,
+    "strong": 0.6374222040176392,
+    "min": 0.5503523349761963
+   },
+   {
+    "pets": 25,
+    "strong": 0.6744908690452576,
+    "min": 0.6053752303123474
+   },
+   {
+    "pets": 50,
+    "strong": 0.7025770545005798,
+    "min": 0.6382023692131042
+   },
+   {
+    "pets": 100,
+    "strong": 0.7243966460227966,
+    "min": 0.667938232421875
+   },
+   {
+    "pets": 200,
+    "strong": 0.7491027116775513,
+    "min": 0.6954207420349121
+   },
+   {
+    "pets": 350,
+    "strong": 0.7558692693710327,
+    "min": 0.715758204460144
+   }
+  ]
+ },
+ "report": {
+  "Dogs": {
+   "listed_twice_removed": 16,
+   "gallery_photos": 1826,
+   "random": {
+    "pets": 694.0,
+    "top1": 0.0014,
+    "top5": 0.0072,
+    "low": 0.0014,
+    "high": 0.0144,
+    "beats_same_rescuer": 0.078,
+    "same_rescuer_searches": 551.0
+   },
+   "colour": {
+    "pets": 694.0,
+    "top1": 0.3617,
+    "top5": 0.5072,
+    "low": 0.4683,
+    "high": 0.5447,
+    "beats_same_rescuer": 0.5118,
+    "same_rescuer_searches": 551.0
+   },
+   "photo copy check": {
+    "pets": 694.0,
+    "top1": 0.0375,
+    "top5": 0.0922,
+    "low": 0.0706,
+    "high": 0.1138,
+    "beats_same_rescuer": 0.1379,
+    "same_rescuer_searches": 551.0
+   },
+   "DINOv2 alone": {
+    "pets": 694.0,
+    "top1": 0.7046,
+    "top5": 0.8602,
+    "low": 0.8343,
+    "high": 0.8862,
+    "beats_same_rescuer": 0.7877,
+    "same_rescuer_searches": 551.0
+   },
+   "false alarms by pets stored": {
+    "10": 0.067,
+    "25": 0.082,
+    "50": 0.073,
+    "100": 0.088,
+    "200": 0.088,
+    "350": 0.096
+   },
+   "DINOv2 + head": {
+    "pets": 694.0,
+    "top1": 0.7767,
+    "top5": 0.9063,
+    "low": 0.8847,
+    "high": 0.928,
+    "beats_same_rescuer": 0.8421,
+    "same_rescuer_searches": 551.0,
+    "found_strong": 0.572,
+    "wrong_strong": 0.1398,
+    "found_shown": 0.7406,
+    "nothing_shown_when_absent": 0.6268
+   }
+  },
+  "Cats": {
+   "listed_twice_removed": 11,
+   "gallery_photos": 1294,
+   "random": {
+    "pets": 483.0,
+    "top1": 0.0,
+    "top5": 0.0062,
+    "low": 0.0,
+    "high": 0.0145,
+    "beats_same_rescuer": 0.2423,
+    "same_rescuer_searches": 326.0
+   },
+   "colour": {
+    "pets": 483.0,
+    "top1": 0.2857,
+    "top5": 0.4099,
+    "low": 0.3685,
+    "high": 0.4555,
+    "beats_same_rescuer": 0.5583,
+    "same_rescuer_searches": 326.0
+   },
+   "photo copy check": {
+    "pets": 483.0,
+    "top1": 0.0373,
+    "top5": 0.0994,
+    "low": 0.0725,
+    "high": 0.1263,
+    "beats_same_rescuer": 0.319,
+    "same_rescuer_searches": 326.0
+   },
+   "DINOv2 alone": {
+    "pets": 483.0,
+    "top1": 0.5776,
+    "top5": 0.7474,
+    "low": 0.7081,
+    "high": 0.7867,
+    "beats_same_rescuer": 0.862,
+    "same_rescuer_searches": 326.0
+   },
+   "false alarms by pets stored": {
+    "10": 0.06,
+    "25": 0.068,
+    "50": 0.07,
+    "100": 0.071,
+    "200": 0.068,
+    "350": 0.085
+   },
+   "DINOv2 + head": {
+    "pets": 483.0,
+    "top1": 0.6708,
+    "top5": 0.8778,
+    "low": 0.8468,
+    "high": 0.9068,
+    "beats_same_rescuer": 0.8834,
+    "same_rescuer_searches": 326.0,
+    "found_strong": 0.4451,
+    "wrong_strong": 0.1118,
+    "found_shown": 0.5963,
+    "nothing_shown_when_absent": 0.7164
+   }
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "report": {
+  "Dogs": {
+   "Colour only": {
+    "pets": 694,
+    "top1": 0.281,
+    "top5": 0.428,
+    "low": 0.3934,
+    "high": 0.4654
+   },
+   "Ready-made model": {
+    "pets": 694,
+    "top1": 0.6167,
+    "top5": 0.7997,
+    "low": 0.7695,
+    "high": 0.83
+   },
+   "First version": {
+    "pets": 694,
+    "top1": 0.6729,
+    "top5": 0.8401,
+    "low": 0.8126,
+    "high": 0.8674
+   },
+   "Retrained, full size": {
+    "pets": 694,
+    "top1": 0.755,
+    "top5": 0.8963,
+    "low": 0.8746,
+    "high": 0.9193
+   },
+   "Website file": {
+    "pets": 694,
+    "top1": 0.7392,
+    "top5": 0.8876,
+    "low": 0.8646,
+    "high": 0.9121
+   },
+   "limits, on the test part": {
+    "right_pet_shown": 0.731,
+    "nothing_shown_when_absent": 0.61,
+    "very_close_and_right": 0.477,
+    "very_close_but_wrong_short_list_with_a_double": 0.108,
+    "very_close_but_wrong_every_pet_stored": 0.086
+   }
+  },
+  "Cats": {
+   "Colour only": {
+    "pets": 483,
+    "top1": 0.1925,
+    "top5": 0.3375,
+    "low": 0.2961,
+    "high": 0.3789
+   },
+   "Ready-made model": {
+    "pets": 483,
+    "top1": 0.4182,
+    "top5": 0.6211,
+    "low": 0.5797,
+    "high": 0.6626
+   },
+   "First version": {
+    "pets": 483,
+    "top1": 0.4948,
+    "top5": 0.7143,
+    "low": 0.6749,
+    "high": 0.7516
+   },
+   "Retrained, full size": {
+    "pets": 483,
+    "top1": 0.6563,
+    "top5": 0.8364,
+    "low": 0.8053,
+    "high": 0.8696
+   },
+   "Website file": {
+    "pets": 483,
+    "top1": 0.6625,
+    "top5": 0.8282,
+    "low": 0.795,
+    "high": 0.8613
+   },
+   "limits, on the test part": {
+    "right_pet_shown": 0.576,
+    "nothing_shown_when_absent": 0.716,
+    "very_close_and_right": 0.393,
+    "very_close_but_wrong_short_list_with_a_double": 0.093,
+    "very_close_but_wrong_every_pet_stored": 0.075
+   }
+  }
+ },
+ "lead": {
+  "Dogs": 0.03,
+  "Cats": 0.03
+ },
+ "cuts": {
+  "Dogs": [
+   {
+    "pets": 10,
+    "strong": 0.8331569991307115,
+    "min": 0.6280325055122375
+   },
+   {
+    "pets": 25,
+    "strong": 0.8331569991307115,
+    "min": 0.6787066459655762
+   },
+   {
+    "pets": 50,
+    "strong": 0.8331569991307115,
+    "min": 0.7118880152702332
+   },
+   {
+    "pets": 100,
+    "strong": 0.8331569991307115,
+    "min": 0.7388452887535095
+   },
+   {
+    "pets": 200,
+    "strong": 0.8331569991307115,
+    "min": 0.7625486850738525
+   },
+   {
+    "pets": 350,
+    "strong": 0.8331569991307115,
+    "min": 0.7788664102554321
+   }
+  ],
+  "Cats": [
+   {
+    "pets": 10,
+    "strong": 0.8209282899445116,
+    "min": 0.6522244215011597
+   },
+   {
+    "pets": 25,
+    "strong": 0.8209282899445116,
+    "min": 0.693479061126709
+   },
+   {
+    "pets": 50,
+    "strong": 0.8209282899445116,
+    "min": 0.725048840045929
+   },
+   {
+    "pets": 100,
+    "strong": 0.8209282899445116,
+    "min": 0.7470384240150452
+   },
+   {
+    "pets": 200,
+    "strong": 0.8209282899445116,
+    "min": 0.7672268748283386
+   },
+   {
+    "pets": 350,
+    "strong": 0.8209282899445116,
+    "min": 0.784293532371521
+   }
+  ]
+ }
+}

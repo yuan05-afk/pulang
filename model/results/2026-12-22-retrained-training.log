@@ -1,0 +1,10 @@
+43086 photos; training on 32437 photos of 8057 pets; left out as copies of held-out photos: 89 pets
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 20889.55it/s]
+  step 10 of 1340, loss 3.06, 2.89 s a step, memory 2.0 GB
+  step 50 of 1340, loss 1.91, 1.68 s a step, memory 2.0 GB
+  step 200 of 1340, loss 1.91, 1.44 s a step, memory 2.0 GB
+epoch 1 loss 2.052 choosing part: dogs 0.719/0.861 cats 0.612/0.818 405 s
+epoch 2 loss 1.702 choosing part: dogs 0.728/0.863 cats 0.612/0.828 797 s
+epoch 3 loss 1.506 choosing part: dogs 0.762/0.872 cats 0.635/0.843 1185 s
+epoch 4 loss 1.393 choosing part: dogs 0.747/0.880 cats 0.648/0.833 1573 s
+epoch 5 loss 1.323 choosing part: dogs 0.752/0.880 cats 0.640/0.838 1961 s

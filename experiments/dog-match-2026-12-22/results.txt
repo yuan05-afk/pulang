@@ -1,0 +1,6 @@
+test dogs 400 train dogs 422 gallery photos 1195
+random                 R@1 0.00 R@5 0.02 [0.01-0.03] R@10 0.03 median rank 188 | accept true @1%FAR any 0.02 lookalike 0.02 | found with <=5% false alarms per search 0.00
+pHash                  R@1 0.14 R@5 0.27 [0.23-0.32] R@10 0.36 median rank 30 | accept true @1%FAR any 0.12 lookalike 0.12 | found with <=5% false alarms per search 0.03
+colour histogram       R@1 0.34 R@5 0.48 [0.43-0.53] R@10 0.53 median rank 7 | accept true @1%FAR any 0.40 lookalike 0.20 | found with <=5% false alarms per search 0.17
+DINOv2-small as is     R@1 0.90 R@5 0.98 [0.96-0.99] R@10 0.99 median rank 1 | accept true @1%FAR any 0.92 lookalike 0.83 | found with <=5% false alarms per search 0.57
+DINOv2 + small head    R@1 0.93 R@5 0.99 [0.98-1.00] R@10 0.99 median rank 1 | accept true @1%FAR any 0.98 lookalike 0.93 | found with <=5% false alarms per search 0.68
