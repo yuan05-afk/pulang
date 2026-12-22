@@ -61,7 +61,7 @@ export default function Check() {
   if (view.step === 'busy') { const at = STEPS.findIndex(s => s[0] === view.now); return <section className="page scanning" aria-busy="true">
     <div className="scan"><Photo eager name="query" src={view.photo} alt="" /><span className="beam" aria-hidden="true" /></div>
     <div role="status"><h1>Looking closely</h1><ol className="steps">{STEPS.map(([k, t], i) => <li key={k} data-state={i < at ? 'done' : i === at ? 'now' : 'next'}><span aria-hidden="true">{i < at && <Icon name="check" size={16} />}</span>{k === 'compare' ? `Comparing with ${pets.length + mine.length} pets` : t}</li>)}</ol>
-      <p className="quiet">The first check downloads the photo checker, about 32 MB. After that it is quick.</p></div>
+      <p className="quiet">The first check downloads the photo checker, about 29 MB. After that it is quick.</p></div>
   </section> }
 
   return <section className="page check">
