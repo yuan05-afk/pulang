@@ -130,8 +130,8 @@ Live captures from [pulang-pets.vercel.app](https://pulang-pets.vercel.app/).
 <td width="50%" valign="top">
 
 <strong>6. On a phone</strong><br/>
-<img src="docs/images/phone-home.jpg" width="200" alt="Home page on a phone" />
-<img src="docs/images/phone-match.jpg" width="200" alt="A match on a phone" /><br/>
+<img src="docs/images/phone-home.jpg" width="180" alt="Home page on a phone" />
+<img src="docs/images/phone-match.jpg" width="180" alt="A match on a phone" /><br/>
 <sub>Built for the street, where a finder has one hand free.</sub>
 
 </td>
