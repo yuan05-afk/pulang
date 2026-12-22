@@ -4,7 +4,7 @@ The [MIT licence](../LICENSE) covers the code in this repository. Everything bel
 
 | What | Source | Terms | Where it is |
 | --- | --- | --- | --- |
-| Photos used for training and testing | [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data) on Kaggle: Adoption Prediction and Pawpularity | Competition use only, non-commercial | **Not in this repository.** Download it from Kaggle after accepting the rules |
+| Photos used for training and testing | [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data) on Kaggle: the Adoption Prediction part | Competition use only, non-commercial | **Not in this repository.** Download it from Kaggle after accepting the rules |
 | 20 demo pets and 6 sample photos | A small part of the same dataset, from the test group | The host allows a limited number of photos in a public demo, with credit. They may not be offered as a download | The live site only, from a private store. Names, areas and stories are made up |
 | Photo check, `web/public/models/photo-check.onnx` | Ours. Retrained from [DINOv2-small](https://github.com/facebookresearch/dinov2) (Apache-2.0) on the competition photos | Shared so the entry can be checked and rerun. Because the training photos are non-commercial, ask PetFinder.my before any commercial use | In this repository |
 | Animal finder, `web/public/models/find-animal.onnx` | u2netp from [U²-Net](https://github.com/xuebinqin/U-2-Net) (Apache-2.0), in the format published by [rembg](https://github.com/danielgatis/rembg) | Apache-2.0, unchanged | In this repository |
@@ -12,6 +12,20 @@ The [MIT licence](../LICENSE) covers the code in this repository. Everything bel
 | Pets in the README pictures | Commander, photographed by the White House | Public domain, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Commander_(dog)). His listing here is only an example | `docs/images/` |
 
 The PetFinder.my website and app were never scraped or queried.
+
+## Which parts of the dataset we used
+
+The starter data is optional. We used the part that can teach a model whether two photos show the same animal.
+
+| Part | Used? | Why |
+| --- | --- | --- |
+| Adoption Prediction photos, listings of one pet with two or more photos | **Yes:** 43,086 photos of 10,855 pets. Of these, 32,437 photos of 8,057 pets trained the model | Two photos of one listing are the "same animal" examples |
+| Pet type, rescuer, number of pets and photos in the listing | Yes | To pick the listings, and to keep each rescuer in one group only |
+| Listings of several pets together (4,342) or with fewer than two photos (3,768) | No | Nothing says which photo shows which animal, or there is nothing to compare |
+| Breed, age, colour, health, fee, descriptions, sentiment, image metadata, adoption speed | No | They do not help tell one animal from another in a photo |
+| Pawpularity photos and scores | No | They measure how popular a photo is, and photos are not linked to a pet |
+
+Kaggle's own test folder has no use as a test here, so its photos only add training pets. Our test group is 1,427 pets from 397 rescuers the model never saw; 1,207 of them had at least three photos and were the source of the scores.
 
 ## What visitors share
 
