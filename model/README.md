@@ -9,6 +9,7 @@ python crop_pets.py <competition.zip> u2netp.onnx work/crops        # 43,086 pho
 python train_model.py work/crops work/run1 5 model                  # keeps the best pass, judged on the middle group. 33 minutes
 python train_model.py work/crops work/run2 3 look work/run1/model.pt # practises on lookalikes. 20 minutes
 python export_model.py work/crops work/run2/look.pt work/export    # photo-check.onnx and results.json, tests the exported file itself
+python set_limits.py work/export                                     # when the site may say "very close match"
 python build_demo.py <competition.zip> u2netp.onnx work/export      # fills web/public/demo and web/public/models
 ```
 

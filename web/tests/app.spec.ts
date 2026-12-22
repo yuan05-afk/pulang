@@ -6,6 +6,7 @@ const sample = (k: number) => demo(JSON.parse(readFileSync(demo('samples.json'),
 const top = (page: Page) => page.locator('.versus-info h2'), slow = { timeout: 40_000 }
 
 test('website fingerprints match the ones made in Python', async ({ page }) => {
+  test.skip(!!process.env.SITE, 'reads the source files, so it needs the development server')
   await page.goto('/')
   const gaps = await page.evaluate(async () => {
     const path = '/src/lib/model.ts', { fingerprint } = await import(path)
