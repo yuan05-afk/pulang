@@ -54,9 +54,9 @@ The first check downloads about 29 MB.
 | **Our photo check** | **89%** (86 to 91) | **83%** (80 to 86) |
 | *A perfect form, copied word for word from the listing* | *75%* | *92%* |
 
-The public notebook repeats this test on Kaggle. Its numbers are within about three points of the ones here.
+The last row is the most a form could ever give. No finder could fill it in, but it beats us on cats. Asking one or two easy questions beside the photo is therefore our next step.
 
-The last line is the most a form could ever give. No finder could fill it in, but it beats us on cats. Asking one or two easy questions beside the photo is therefore our next step.
+The public notebook repeats these tests on Kaggle. Its numbers are within about three points of the ones here.
 
 **When it may say "very close".** False hope is the worst mistake here. That label needs a high score *and* a clear lead over every other pet. In the hardest case, the right pet is not stored but its closest double is. The usual kind of limit would then call the wrong pet "very close" for 64% of dogs and 60% of cats. Our stricter rule brings that to 11% and 9%. The price is that only 48% of right dogs and 39% of right cats earn the label; others can still appear as "similar". Our target for wrong labels is 5%, so this still needs work.
 
@@ -75,7 +75,7 @@ It uses React and TypeScript, ONNX Runtime in the browser, Neon Postgres, and Ve
 
 ## Money and running cost
 
-**No real money has moved, and payments are simulated.** This is a forecast from published figures, using 200,000 combinations of price, paying share (0.5% to 2.6%) and other inputs.
+**No real money has moved, and payments are simulated.** This is a forecast from published figures, using 200,000 combinations of price, paying share (0.5% to 2.6%) and other inputs. Low and high are the 10% and 90% points.
 
 | Each month, per 1,000 active users | Low | Middle | High |
 | --- | --- | --- | --- |
@@ -83,6 +83,8 @@ It uses React and TypeScript, ONNX Runtime in the browser, Neon Postgres, and Ve
 | Payment fees | RM12 | RM19 | RM27 |
 | **Left for care, 1,000 users in total** | RM7 | **RM60** | RM124 |
 | **Left for care, 10,000 users in total** | RM98 | **RM151** | RM215 |
+
+What it costs to run each month:
 
 | Cost per 1,000 active users | 1,000 users in total | 10,000 users in total |
 | --- | --- | --- |
