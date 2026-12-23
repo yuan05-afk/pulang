@@ -146,6 +146,7 @@ Tested on pets from rescuers the model had never seen. One photo of each pet sea
 
 | How it compares | Dogs: right pet in the first five | Dogs: right pet first | Cats: right pet in the first five | Cats: right pet first |
 | --- | --- | --- | --- | --- |
+| Main breed and colour, as on a search form | 30% [27 to 33] | 13% | 39% [36 to 42] | 15% |
 | Colour only | 43% [39 to 47] | 28% | 34% [30 to 38] | 19% |
 | Ready-made model | 80% [77 to 83] | 62% | 62% [58 to 66] | 42% |
 | Our first version | 84% [81 to 87] | 67% | 71% [67 to 75] | 49% |
@@ -153,7 +154,7 @@ Tested on pets from rescuers the model had never seen. One photo of each pet sea
 
 Ranges in brackets are 95% intervals. The ready-made model is DINOv2-small, unchanged.
 
-With 694 dogs and 483 cats to choose from.
+With 694 dogs and 483 cats to choose from. A *perfect* search form, with both breeds, three colours, sex and fur length copied word for word from the listing, would reach 75% for dogs and 92% for cats. No finder could fill it in, but it shows that a few easy questions could still help with cats.
 
 **When may the site say "very close match"?** The hard case is a stranger whose closest lookalike *is* on the list. With the usual limit, the site would call that wrong pet "very close" for 64% of dogs and 60% of cats. With our stricter rule it is 11% and 9%. The price is that fewer right pets get the strongest label (48% of dogs and 39% of cats, with every test pet stored); the others can still be shown as "similar". We aimed for 5%, so this still needs work.
 
@@ -172,12 +173,14 @@ How to rerun everything: [`model/README.md`](model/README.md).
 
 A forecast for each 1,000 monthly users, from published figures. It is not a result.
 
-| Each month | Low | Middle | High |
+| Each month, for 1,000 monthly users | Low | Middle | High |
 | --- | --- | --- | --- |
-| Left for rescue care, before any platform share | RM89 | RM145 | RM211 |
-| of which local sponsors | RM6 | RM13 | RM27 |
+| Raised: memberships, gifts and local sponsors | RM127 | RM187 | RM257 |
+| Payment fees | RM12 | RM19 | RM27 |
+| Left for rescue care with 1,000 users in total | RM7 | RM60 | RM124 |
+| Left for rescue care with 10,000 users in total | RM98 | RM151 | RM215 |
 
-The photo check runs on the visitor's device, so there is no model server to pay for. Sources and assumptions: [funding forecast](experiments/funding-forecast-2026-12-22/README.md).
+Hosting has a fixed fee of about RM84 a month, so it costs RM107 per 1,000 users at first and RM16 with 10,000 users. The photo check runs on the visitor's device, so there is no model server to pay for. Each line is ranked on its own, so the columns do not add up exactly. Sources and assumptions: [funding forecast](experiments/funding-forecast-2026-12-22/README.md) and [running cost](experiments/operating-cost-2026-12-23/README.md).
 
 ---
 

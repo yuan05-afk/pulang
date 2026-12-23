@@ -1,5 +1,7 @@
 # Funding forecast, 2026-12-22
 
+> The running cost below was an assumption. It is replaced by published prices in [running cost](../operating-cost-2026-12-23/README.md), which leaves less with few users.
+
 Question: how much could Pulang raise per 1,000 monthly users? This is a forecast from published figures, not a test with
 real owners. Run `python forecast.py` (needs numpy). Output is in `results.txt`.
 
