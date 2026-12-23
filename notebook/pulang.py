@@ -157,6 +157,8 @@ fig.supxlabel("Right pet in the first five. Lines show 95% intervals.", color=TE
 # %% [markdown]
 # **How to read this.** From a photo alone, our check beats the realistic form, the colours and the ready-made model for both species. It also beats the perfect form for dogs. **For cats the perfect form is better.** That is not a fair fight, since the "finder" there copies the rescuer's own words, but it is useful: sex, fur length and a second colour hold information that our cat model misses. Asking the finder one or two easy questions next to the photo is the clearest next improvement. The website does not do that yet.
 #
+# **Why these numbers can differ a little from our writeup.** The writeup and the code repository report our own test on a Windows laptop. This notebook repeats it on Kaggle with the same model file, but with other versions of Python's image and number libraries. The results land within about three points: for example 82% here and 83% there for cats.
+#
 # ## 4. Does it look at the animal, or at the room?
 #
 # Many photos of one pet were taken in one place, so a model can look clever by matching the wall. Our first version did that: with the room hidden, its cat score fell far. That is why the website hides the room, and why training swaps the backgrounds. Here the same file is tested both ways. A small gap means the room adds little.
@@ -167,6 +169,8 @@ for k, n in KINDS: S[n, "room"] = search("test", k, lambda i: vectors(i, ours, h
 display(pd.DataFrame(room).T.rename_axis("Right pet in the first five").map("{:.1%}".format))
 
 # %% [markdown]
+# **How to read this.** For dogs the room adds only about 2 points. **For cats it adds about 8**, so with the room left in, this test would look better. We do not claim that higher number: many photos of one cat were taken in one place, and a finder's photo is taken somewhere else. Some of the gap may also come from cut-outs that lose part of the cat. This test can't separate the two, so the website hides the room and we report the lower result.
+#
 # ## 5. What happens as more pets are stored?
 #
 # More pets means more lookalikes. Here each photo searches random lists of different sizes that always contain the right pet.
@@ -227,6 +231,8 @@ for ax, (k, n) in zip(axes, KINDS):
 plt.tight_layout(w_pad=7); plt.show()
 
 # %% [markdown]
+# **How to read this.** Dogs of one plain brown colour are the clearest weak group: about 79%, against 89% for all dogs. Age makes little difference. For cats, the groups of one colour are too small to rank.
+#
 # Some misses, picked at random and not chosen by hand. Left: the finder's photo. Middle: the pet the model put first. Right: the right pet.
 
 # %%

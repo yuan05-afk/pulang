@@ -1,0 +1,183 @@
+1
+00:00:00,300 --> 00:00:01,379
+You found a dog.
+
+2
+00:00:01,379 --> 00:00:02,653
+It can't tell you its name.
+
+3
+00:00:03,238 --> 00:00:04,453
+But one photo can.
+
+4
+00:00:05,110 --> 00:00:06,209
+This is Pulang.
+
+5
+00:00:06,209 --> 00:00:07,812
+In Malay, it means come home.
+
+6
+00:00:08,603 --> 00:00:10,944
+It starts before anything goes wrong.
+
+7
+00:00:10,944 --> 00:00:12,523
+An owner adds a photo of their pet,
+
+8
+00:00:12,523 --> 00:00:13,823
+and that's it.
+
+9
+00:00:13,823 --> 00:00:14,724
+He's ready.
+
+10
+00:00:15,103 --> 00:00:16,583
+If he ever goes missing,
+
+11
+00:00:16,583 --> 00:00:18,019
+one tap puts him on the list.
+
+12
+00:00:18,710 --> 00:00:20,550
+Then a stranger finds him.
+
+13
+00:00:20,550 --> 00:00:22,611
+No account, and no app to install.
+
+14
+00:00:22,611 --> 00:00:23,606
+Just one photo.
+
+15
+00:00:24,202 --> 00:00:28,361
+First, the background disappears, so only the animal matters.
+
+16
+00:00:28,361 --> 00:00:30,121
+His markings become numbers.
+
+17
+00:00:30,121 --> 00:00:32,409
+And the closest pet rises to the top!
+
+18
+00:00:33,020 --> 00:00:34,579
+A very close match!
+
+19
+00:00:34,579 --> 00:00:36,520
+These photos were taken two months apart,
+
+20
+00:00:36,520 --> 00:00:37,884
+and it still found him.
+
+21
+00:00:38,539 --> 00:00:40,780
+His owner takes one look and says yes.
+
+22
+00:00:40,780 --> 00:00:41,679
+He's going home.
+
+23
+00:00:44,960 --> 00:00:45,939
+And if nobody is close,
+
+24
+00:00:45,939 --> 00:00:47,100
+it says so.
+
+25
+00:00:47,100 --> 00:00:48,000
+No false hope.
+
+26
+00:00:48,673 --> 00:00:50,573
+So, does it really work?
+
+27
+00:00:50,573 --> 00:00:55,152
+It learned from thirty two thousand photos of real adoption listings.
+
+28
+00:00:55,152 --> 00:00:57,813
+Then we tested it on pets from rescuers it had never
+
+29
+00:00:57,813 --> 00:00:58,792
+seen.
+
+30
+00:00:58,792 --> 00:01:01,573
+The right dog was in the top five eighty nine percent
+
+31
+00:01:01,573 --> 00:01:02,813
+of the time.
+
+32
+00:01:02,813 --> 00:01:04,361
+The right cat, eighty three.
+
+33
+00:01:05,058 --> 00:01:06,897
+Lookalikes can still fool it.
+
+34
+00:01:06,897 --> 00:01:08,986
+That's why only the owner can say yes.
+
+35
+00:01:09,668 --> 00:01:12,347
+Finding a pet is always free.
+
+36
+00:01:12,347 --> 00:01:14,888
+Owners pay about ten ringgit a month to keep their own
+
+37
+00:01:14,888 --> 00:01:19,188
+pet easy to find, and what's left feeds and treats rescue animals.
+
+38
+00:01:19,865 --> 00:01:21,725
+The check runs on the phone,
+
+39
+00:01:21,725 --> 00:01:24,286
+so there's no model server to pay for.
+
+40
+00:01:24,286 --> 00:01:27,325
+We forecast a hundred and eighty seven ringgit a month from
+
+41
+00:01:27,325 --> 00:01:29,365
+every thousand users.
+
+42
+00:01:29,365 --> 00:01:33,397
+With ten thousand users, a hundred and fifty one of that goes to care.
+
+43
+00:01:33,996 --> 00:01:36,236
+No real money has moved yet.
+
+44
+00:01:36,236 --> 00:01:37,546
+Payments here are simulated.
+
+45
+00:01:38,260 --> 00:01:39,140
+Found a pet?
+
+46
+00:01:39,140 --> 00:01:39,986
+Let's get it home.

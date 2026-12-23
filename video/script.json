@@ -1,0 +1,18 @@
+[
+ {"id": "hook", "pause": 0.45, "text": "You found a dog. It can't tell you its name."},
+ {"id": "photo", "pause": 0.55, "text": "But one photo can."},
+ {"id": "pulang", "pause": 0.7, "text": "This is Pulang. In Malay, it means come home."},
+ {"id": "ready", "pause": 0.55, "text": "It starts before anything goes wrong. An owner adds a photo of their pet, and that's it. He's ready."},
+ {"id": "missing", "pause": 0.6, "text": "If he ever goes missing, one tap puts him on the list."},
+ {"id": "found", "pause": 0.5, "text": "Then a stranger finds him. No account, and no app to install. Just one photo."},
+ {"id": "how", "pause": 0.5, "text": "First, the background disappears, so only the animal matters. His markings become numbers. And the closest pet rises to the top!"},
+ {"id": "match", "pause": 0.55, "text": "A very close match! These photos were taken two months apart, and it still found him."},
+ {"id": "home", "pause": 3.2, "text": "His owner takes one look and says yes. He's going home."},
+ {"id": "none", "pause": 0.6, "text": "And if nobody is close, it says so. No false hope."},
+ {"id": "proof", "pause": 0.6, "text": "So, does it really work? It learned from thirty two thousand photos of real adoption listings. Then we tested it on pets from rescuers it had never seen. The right dog was in the top five eighty nine percent of the time. The right cat, eighty three."},
+ {"id": "limits", "pause": 0.6, "text": "Lookalikes can still fool it. That's why only the owner can say yes."},
+ {"id": "money", "pause": 0.6, "text": "Finding a pet is always free. Owners pay about ten ringgit a month to keep their own pet easy to find, and what's left feeds and treats rescue animals."},
+ {"id": "forecast", "pause": 0.5, "text": "The check runs on the phone, so there's no model server to pay for. We forecast a hundred and eighty seven ringgit a month from every thousand users. With ten thousand users, a hundred and fifty one of that goes to care."},
+ {"id": "honest", "pause": 0.6, "text": "No real money has moved yet. Payments here are simulated."},
+ {"id": "end", "pause": 3, "text": "Found a pet? Let's get it home."}
+]

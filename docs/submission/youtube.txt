@@ -1,0 +1,24 @@
+LIVE (public since Dec 24 2026): https://youtu.be/8E8XsUU4p9o
+
+TITLE
+Pulang: find a lost pet from one photo | PetFinder.my AI Fur Good
+
+DESCRIPTION
+Found a pet? Take one photo. Pulang compares it with missing pets and shows the closest ones, on your own phone. Memberships from pet owners help pay for rescue animals.
+
+Try it: https://pulang-pets.vercel.app
+Code: https://github.com/yuan05-afk/pulang
+Notebook: https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo
+
+The story is acted out with test photos: Commander was never really lost. A hackathon demo for the PetFinder.my AI Fur Good competition on Kaggle. It is not run by PetFinder.my. Payments, messages to owners and the demo pets' lost reports are simulated. The money figures are a forecast, not a result.
+
+0:00 You found a dog, and its owner was ready
+0:18 Found: one photo, and how the match works
+0:33 The match, and what happens when nobody is close
+0:48 Does it really work?
+1:09 Who pays
+1:19 Forecast
+
+CREDITS
+Commander and Sunny: The White House, public domain. Gladstone: HM Treasury, Open Government Licence v3.0. Demo pets: PetFinder.my Adoption Prediction dataset, shown only to demonstrate this system. Large pet photos: Alina Skazka (Pexels); The Lucky Neko, Manja Vitolic and LUM3N (Unsplash).
+Voice: AI (Kokoro, Apache-2.0). Font: Host Grotesk (OFL). Made with help from AI tools, including Claude Code.

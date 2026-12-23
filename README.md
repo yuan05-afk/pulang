@@ -146,7 +146,7 @@ Tested on pets from rescuers the model had never seen. One photo of each pet sea
 
 | How it compares | Dogs: right pet in the first five | Dogs: right pet first | Cats: right pet in the first five | Cats: right pet first |
 | --- | --- | --- | --- | --- |
-| Main breed and colour, as on a search form | 30% [27 to 33] | 13% | 39% [36 to 42] | 15% |
+| Main breed and colour, as on a search form | 30% [27 to 32] | 13% | 39% [36 to 42] | 15% |
 | Colour only | 43% [39 to 47] | 28% | 34% [30 to 38] | 19% |
 | Ready-made model | 80% [77 to 83] | 62% | 62% [58 to 66] | 42% |
 | Our first version | 84% [81 to 87] | 67% | 71% [67 to 75] | 49% |
@@ -161,11 +161,11 @@ With 694 dogs and 483 cats to choose from. A *perfect* search form, with both br
 **What this doesn't show**
 
 - **"Same listing" stands in for "same animal".** Many photos of one pet were taken on the same day, so real searches will be harder.
-- **Lookalikes are the main weakness:** plain black or white coats, one breed with one pattern, and brothers and sisters.
+- **Lookalikes are the main weakness.** Dogs of one plain brown colour did worst: the right dog was in the first five 79% of the time, against 89% for all dogs. Pets of one litter can also look almost the same, but the data doesn't name litters, so we could not measure that.
 - **It does not measure reunions or donations.** No real owner has used Pulang yet.
 - **Speed:** on the development laptop, a first visit to the live site took 5 to 24 seconds to an answer in two tries, nearly all of it a 29 MB download, shown as a percentage. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each. Phones and slow connections have not been measured.
 
-How to rerun everything: [`model/README.md`](model/README.md).
+How to rerun everything: [`model/README.md`](model/README.md). The [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo) repeats this test from a clean start. Its numbers are within about three points of the ones here.
 
 ---
 
@@ -205,7 +205,7 @@ More in [data, models and rights](docs/DATA.md).
 | Accounts, saved pets and shared missing reports | Working |
 | Payments, messages to owners, sponsor alerts | Simulated |
 | Test on real phones and slow connections | Next |
-| Public Kaggle notebook, video and writeup | Next |
+| [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo), [video](https://youtu.be/8E8XsUU4p9o) and [writeup](docs/WRITEUP.md) | Done |
 
 **Before real use:** sign-in emails from Pulang's own address (the demo uses Neon's shared sender), a way to report misuse, real payments, and a trial with a rescue group.
 

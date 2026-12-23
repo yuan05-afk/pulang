@@ -30,7 +30,7 @@ export default function How() {
     <section className="panel"><div className="inner split">
       <Rise className="words"><h2>Where it can be wrong</h2><p className="lead">A match is a suggestion. A microchip scan at a vet is still the best proof.</p><a className="link" href="#/check?sample=5">See a photo it gets wrong</a>
         <Talk className="cutout dog small" lines={['I was a puppy in that photo!', 'I had a haircut. Be nice.', 'It was dark, okay?']}><img src="/pets/dog.webp" alt="" width="1000" height="1160" loading="lazy" /></Talk></Rise>
-      <dl className="limits">{[['Plain coats', 'All-black and all-white pets are harder to tell apart.'], ['Growing up', 'Pets change as they grow, get a haircut or recover from illness.'], ['Poor photos', 'Dark, blurry or far-away photos lead to more mistakes.'], ['Brothers and sisters', 'Animals from one litter can look almost the same.']].map(([h, p], i) => <Rise key={h} delay={i * 70}><dt>{h}</dt><dd>{p}</dd></Rise>)}</dl>
+      <dl className="limits">{[['Lookalikes', 'Some pets share almost the same coat. Plain brown dogs did worst in our test.'], ['Growing up', 'Pets change as they grow, get a haircut or recover from illness.'], ['Poor photos', 'Dark, blurry or far-away photos lead to more mistakes.'], ['Brothers and sisters', 'Animals from one litter can look almost the same.']].map(([h, p], i) => <Rise key={h} delay={i * 70}><dt>{h}</dt><dd>{p}</dd></Rise>)}</dl>
     </div></section>
   </>
 }
