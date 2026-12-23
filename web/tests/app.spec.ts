@@ -27,10 +27,8 @@ test('a finder uploads a new photo, sees the pet and tells the owner', async ({ 
   await expect(page.getByText('That looks just like Mimi!')).toBeVisible()
 })
 
-test('each sample of a reported pet finds that pet first', async ({ page }) => {
-  for (const [i, name] of ['Mimi', 'Hitam', 'Oyen', 'Putih'].entries()) {
-    await page.goto('about:blank'); await page.goto(`/#/check?sample=${i}`); await expect(top(page)).toHaveText(name, slow)
-  }
+for (const [i, name] of ['Mimi', 'Hitam', 'Oyen', 'Putih'].entries()) test(`the sample photo of ${name} finds ${name} first`, async ({ page }) => {
+  await page.goto(`/#/check?sample=${i}`); await expect(top(page)).toHaveText(name, slow)
 })
 
 test('the mistake we show on How it works is a real one', async ({ page }) => {

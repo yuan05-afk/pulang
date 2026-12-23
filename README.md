@@ -108,7 +108,7 @@ Live captures from [pulang-pets.vercel.app](https://pulang-pets.vercel.app/).
 
 <strong>3. Keep your pets ready</strong><br/>
 <img src="docs/images/my-pets.jpg" width="420" alt="My pets page showing Commander reported missing" /><br/>
-<sub>Without an account, pets stay in the browser. After signing in with an emailed code, a missing pet can be found from any device.</sub>
+<sub>Without an account, pets stay in the browser. After signing in with an emailed code, a missing pet can be found from any device. Every action is confirmed on screen.</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -162,7 +162,7 @@ With 694 dogs and 483 cats to choose from.
 - **"Same listing" stands in for "same animal".** Many photos of one pet were taken on the same day, so real searches will be harder.
 - **Lookalikes are the main weakness:** plain black or white coats, one breed with one pattern, and brothers and sisters.
 - **It does not measure reunions or donations.** No real owner has used Pulang yet.
-- **Speed:** on the development laptop, a first visit to the live site took 24 seconds to an answer, nearly all of it a 29 MB download. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each. Phones and slow connections have not been measured.
+- **Speed:** on the development laptop, a first visit to the live site took 5 to 24 seconds to an answer in two tries, nearly all of it a 29 MB download, shown as a percentage. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each. Phones and slow connections have not been measured.
 
 How to rerun everything: [`model/README.md`](model/README.md).
 
