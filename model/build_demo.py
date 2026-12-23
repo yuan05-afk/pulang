@@ -38,10 +38,13 @@ SAMPLES = [("f6dc58442", 3, "Cat by a wall", ["New wall. Same me.", "Do I look f
  ("b41d5c9c4", 4, "White and ginger cat", ["Five more minutes…", "Zzz. Is it dinner?"]), ("35ce89b5c", 3, "Puppy after a treat", ["I can stand. Treat, please.", "Look, no paws!"]), ("14e788800", 1, "Puppy no one has reported", ["Nobody has reported me yet.", "Do you know my human?"]),
  ("35ce89b5c", 4, "A photo we miss", [])]  # the last one is a real mistake, linked from "Where it can be wrong"
 
+# The sample pet for the guided tour: a visitor adds it, reports it missing, and finds it with the last photo.
+TOUR = ("d768c4324", "Halia", "cat", "Ginger stripes, white chin and chest", "Damansara", [1, 3, 4], 2)
+
 zpath, cutter, src = sys.argv[1:4]
 root = pathlib.Path(__file__).parent.parent / "web" / "public"; demo, models = root / "demo", root / "models"
 demo.mkdir(exist_ok=True); models.mkdir(exist_ok=True); z = zipfile.ZipFile(zpath); res = json.load(open(f"{src}/results.json"))
-assert {p[0] for p in PETS} | {s[0] for s in SAMPLES} <= set(np.load(f"{src}/test_pets.npy")), "a demo pet is not in the test group"
+assert {p[0] for p in PETS} | {s[0] for s in SAMPLES} | {TOUR[0]} <= set(np.load(f"{src}/test_pets.npy")), "a demo pet is not in the test group"
 find, model = (ort.InferenceSession(m, providers=["CPUExecutionProvider"]) for m in (cutter, f"{src}/photo-check.onnx"))
 
 def save(pid, k, prefix=""):
@@ -63,11 +66,16 @@ samples, check, by = [], [], {p["id"]: p for p in pets}
 for n, (pid, k, label, says) in enumerate(SAMPLES):
     f = save(pid, k, "sample-"); v = vector(f); s = V @ v; best = {}
     for x, y in zip(vectors, s): best[x["pet"]] = max(best.get(x["pet"], -1), float(y))
-    top = sorted(best.items(), key=lambda x: -x[1])[:3]; check.append(dict(file=f, vector=[round(float(x), 5) for x in v])); samples.append(dict(photo=f"/demo/{f}", label=label, says=says, miss=not says))
+    top = sorted(best.items(), key=lambda x: -x[1])[:3]; check.append(dict(file=f, vector=[round(float(x), 5) for x in v])); samples.append(dict(photo=f"/demo/{f}", label=label, says=says, miss=not says, answer=by[pid]["name"] if pid in by else None))
     print(label, "right pet first:", top[0][0] == pid, [round(t[1], 3) for t in top])
     if n == 0:  # the step-by-step story on "How it works" uses this photo and its real numbers
         im, m = outline(f); m = (m - m.min()) / np.ptp(m); a = Image.fromarray((np.clip((m - .35) / .3, 0, 1) * 255).astype(np.uint8)).resize(im.size, Image.BICUBIC); im.putalpha(a); im.crop(a.getbbox()).save(demo / "story-cut.webp", quality=88)
         json.dump(dict(photo=f"/demo/{f}", cut="/demo/story-cut.webp", name=by[pid]["name"], bars=[round(float(x), 2) for x in np.abs(v) / np.abs(v).max()], list=[dict(name=by[p]["name"], photo=by[p]["photos"][0], score=round(max(0, t), 2)) for p, t in top]), open(demo / "story.json", "w"))
+pid, name, kind, about, area, photos, found = TOUR
+files, f = [save(pid, k, "tour-") for k in photos], save(pid, found, "tour-"); v = vector(f); mine, other = max(float(vector(x) @ v) for x in files), float((V @ v).max())
+need = [c for c in res["cuts"]["Cats" if kind == "cat" else "Dogs"] if c["pets"] >= 100][0]["strong"]  # still clear with 100 stored pets of this kind
+print("tour:", name, round(mine, 3), "closest other pet", round(other, 3), "needs", round(need, 3)); assert mine >= need and mine - other > .1, "the tour pet is not a clear match"
+json.dump(dict(name=name, kind=kind, about=about, area=area, photos=[f"/demo/{x}" for x in files], found=f"/demo/{f}"), open(demo / "tour.json", "w"))
 json.dump(samples, open(demo / "samples.json", "w")); json.dump(check, open(demo / "parity.json", "w"))
 R = res["report"]; steps = [("Colour only", "Colour only"), ("Ready-made model", "Ready-made model"), ("Our photo check", "Website file")]
 json.dump(dict(rows=[dict(kind=n, pets=R[n]["Website file"]["pets"], steps=[dict(label=l, **{k: R[n][s][k] for k in ("top5", "low", "high")}) for l, s in steps]) for n in ("Cats", "Dogs")], note="The background was hidden, so only the animal counts. Many photos of one pet were taken on the same day, so real searches will be harder."), open(demo / "results.json", "w"))

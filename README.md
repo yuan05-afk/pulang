@@ -46,10 +46,13 @@ When a pet goes missing, its photo is shared in many groups and the person who f
 | Page | Link | What you can do |
 | --- | --- | --- |
 | Home | [`/`](https://pulang-pets.vercel.app/) | Meet the pets. Point at them or tap them |
-| Check a photo | [`/#/check`](https://pulang-pets.vercel.app/#/check) | Use your own photo, or try one of ours |
+| **Guided try-out** | [`/#/pets?try`](https://pulang-pets.vercel.app/#/pets?try) | No pet needed. Follow Halia, our sample cat, from owner to finder in six steps |
+| Check a photo | [`/#/check`](https://pulang-pets.vercel.app/#/check) | Use your own photo, or test ours: four missing pets, one nobody reported and one it gets wrong |
 | My pets | [`/#/pets`](https://pulang-pets.vercel.app/#/pets) | Add a pet, report it missing, and sign in to share the report |
 | Membership | [`/#/join`](https://pulang-pets.vercel.app/#/join) | See where RM10 goes, with a simulated payment |
 | How it works | [`/#/how`](https://pulang-pets.vercel.app/#/how) | Follow one photo step by step, see the test results, and see a photo it gets wrong |
+
+**No pet with you?** Press *Try it with a sample pet* on the home page. A guide at the bottom of the screen says what to press next, or presses it for you. It uses the real pages and the real photo check. Halia stays in your browser and is never shared.
 
 **Test it with a new pet in one minute.** Add one photo of any dog or cat in *My pets* and press *Report missing*. Then upload a *different* photo of the same animal in *Check a photo*. No account is needed. The first check downloads about 29 MB, so give it a moment.
 
@@ -86,13 +89,18 @@ The numbers are compared with every missing pet. Up to five are shown. "Very clo
 
 Live captures from [pulang-pets.vercel.app](https://pulang-pets.vercel.app/).
 
+<p align="center">
+  <img src="docs/images/guide.jpg" width="880" alt="Membership page with the guide open at step 6 of 6, explaining that RM9 of each RM10 is left for care" /><br/>
+  <sub>New visitors can follow a sample pet through the whole site. The dark bar says what to do next.</sub>
+</p>
+
 <table>
 <tr>
 <td width="50%" valign="top">
 
 <strong>1. Take a photo</strong><br/>
 <img src="docs/images/check.jpg" width="420" alt="Check a photo page with a large button and a dog peeking over the edge" /><br/>
-<sub>One button. Clear messages for photos that are blank, too small or not a photo.</sub>
+<sub>One button, and sample photos for visitors without one. Clear messages for photos that are blank, too small or not a photo.</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -243,7 +251,7 @@ Turn on Neon Auth for the database branch, then run [`web/db/schema.sql`](web/db
 npm run build                                   # type check and production build
 npm run lint
 npm test                                        # browser tests on phone and desktop sizes
-SITE=https://pulang-pets.vercel.app npm test    # the same tests on the live site
+SITE=https://pulang-pets.vercel.app npm test    # the same tests on the live site, except the account tests
 ```
 
 ### Deploy

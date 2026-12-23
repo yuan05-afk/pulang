@@ -1,18 +1,20 @@
+import { startPet, trySample } from '../lib/guide'
 import { usePets, useSamples } from '../lib/hooks'
 import { Pile, Rise, Talk, useSeen } from '../lib/motion'
+import { useStore } from '../lib/store'
 import { Facts, Photo } from '../lib/ui'
 
 const DOG = ['Hi! I think I took a wrong turn.', 'My human is probably worried.', 'You smell like a kind person.', 'Quick, take my photo!']
 const KITTEN = ['Is it dinner time at home yet?', 'I’m not lost. I’m exploring.', 'Psst. Left side is my good side.', 'Take me home, please?']
 
 export default function Home() {
-  const pets = usePets(), samples = useSamples(), mimi = pets.find(p => p.name === 'Mimi'), hitam = pets.find(p => p.name === 'Hitam')
+  const { mine } = useStore(), pets = usePets(), samples = useSamples(), mimi = pets.find(p => p.name === 'Mimi'), hitam = pets.find(p => p.name === 'Hitam')
   return <>
     <section className="hero">
       <div className="words">
         <h1><span>Found a pet?</span> <span>Let’s get it home.</span></h1>
         <p className="lead">Take a photo. We compare it with missing pets and show you the closest ones. It is free, and you don’t need an account.</p>
-        <div className="acts"><a className="btn" href="#/check">Check a photo</a><a className="link" href="#/pets">My pet is missing</a></div>
+        <div className="acts"><a className="btn" href="#/check">Check a photo</a><button className="btn line" onClick={() => startPet(mine)}>Try it with a sample pet</button><a className="link" href="#/pets">My pet is missing</a></div>
       </div>
       <div className="meadow">
         <Talk className="cutout dog" lines={DOG} hello={1300} side="left"><img src="/pets/dog.webp" alt="A tan dog with a leather collar" width="1000" height="1160" /></Talk>
@@ -23,7 +25,7 @@ export default function Home() {
     <Pile>
       <section className="panel">
         <div className="inner"><Rise className="head"><h2>Try it with one of these</h2><p>Pick a photo. The real photo check runs on your device.</p></Rise>
-          <div className="picks">{samples.filter(s => !s.miss).map((s, i) => <Rise key={s.photo} delay={i * 70}><Talk lines={s.says}><a href={`#/check?sample=${i}`}><Photo src={s.photo} alt="" /><span>{s.label}</span></a></Talk></Rise>)}</div></div>
+          <div className="picks">{samples.filter(s => !s.miss).map((s, i) => <Rise key={s.photo} delay={i * 70}><Talk lines={s.says}><button onClick={() => trySample(s, i)}><Photo src={s.photo} alt="" /><span>{s.label}</span></button></Talk></Rise>)}</div></div>
       </section>
       {mimi && samples[0] ? <SamePet profile={mimi.photos[0]} found={samples[0].photo} /> : <section className="panel ink" />}
       <section className="panel">

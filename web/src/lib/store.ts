@@ -9,8 +9,10 @@ type State = Saved & { email: string | null; ready: boolean }
 const KEY = `pulang-${VERSION}`, subs = new Set<() => void>()
 const read = (): Saved => { try { return { mine: [], member: null, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } } catch { return { mine: [], member: null } } }
 let saved = read(), account: { email: string | null; ready: boolean; pets: Mine[] } = { email: null, ready: false, pets: [] }
-const both = (): State => ({ ...saved, mine: account.email ? account.pets : saved.mine, email: account.email, ready: account.ready })
+const both = (): State => ({ ...saved, mine: account.email ? [...saved.mine.filter(m => m.pet.sample), ...account.pets] : saved.mine, email: account.email, ready: account.ready })
 let state = both()
+/** A sample pet from the guide never leaves this browser, so it can't show up in other people's searches. */
+const here = (id: string) => !account.email || saved.mine.some(m => m.pet.sample && m.pet.id === id)
 const tell = () => { state = both(); subs.forEach(f => f()) }
 export const useStore = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => state)
 
@@ -39,7 +41,7 @@ export const sendCode = (email: string) => api('session', 'POST', { email })
 /** Signs in and moves pets added on this device into the account. Says which pets moved, and which could not. */
 export async function signIn(email: string, code: string) {
   const me = await api<{ email: string }>('session', 'POST', { email, code }), moved: Mine[] = [], left: string[] = []; let reason = '', pets: Mine[]
-  for (const m of [...saved.mine].reverse()) try { await upload(m); keep({ ...saved, mine: saved.mine.filter(x => x !== m) }); moved.push(m) } catch (e) { left.push(m.pet.name); reason = (e as Error).message }
+  for (const m of saved.mine.filter(m => !m.pet.sample).reverse()) try { await upload(m); keep({ ...saved, mine: saved.mine.filter(x => x !== m) }); moved.push(m) } catch (e) { left.push(m.pet.name); reason = (e as Error).message }
   try { pets = await fetchPets() } catch { throw new Error('You’re signed in, but we could not load your pets. Please reload the page.') }
   account = { email: me.email, ready: true, pets }; tell()
   return { moved, left, reason, pets: pets.length }
@@ -47,15 +49,15 @@ export async function signIn(email: string, code: string) {
 export async function signOut() { await api('session', 'DELETE', {}); account = { email: null, ready: true, pets: [] }; tell() }
 
 export async function addPet(m: Mine) {
-  if (!account.email) return keep({ ...saved, mine: [m, ...saved.mine] })
+  if (!account.email || m.pet.sample) return keep({ ...saved, mine: [m, ...saved.mine] })
   const { id } = await upload(m); account = { ...account, pets: [{ ...m, pet: { ...m.pet, id } }, ...account.pets] }; tell()
 }
 export async function setLost(id: string, lost: boolean) {
   const turn = (list: Mine[]) => list.map(m => m.pet.id === id ? { ...m, pet: { ...m.pet, lost } } : m)
-  if (!account.email) return keep({ ...saved, mine: turn(saved.mine) })
+  if (here(id)) return keep({ ...saved, mine: turn(saved.mine) })
   await api('pets', 'PATCH', { id, lost }); account = { ...account, pets: turn(account.pets) }; tell()
 }
 export async function removePet(id: string) {
-  if (!account.email) return keep({ ...saved, mine: saved.mine.filter(m => m.pet.id !== id) })
+  if (here(id)) return keep({ ...saved, mine: saved.mine.filter(m => m.pet.id !== id) })
   await api('pets', 'DELETE', { id }); account = { ...account, pets: account.pets.filter(m => m.pet.id !== id) }; tell()
 }

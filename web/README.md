@@ -14,6 +14,7 @@ npm run build
 | `src/pages/` | Home, Check a photo, My pets, Membership, How it works |
 | `src/lib/worker.ts` | The photo check: finds the animal, hides the background, makes 192 numbers |
 | `src/lib/model.ts` | Compares the numbers with stored pets and decides what to show |
+| `src/lib/guide.tsx` | The guide for new visitors: the sample pet, and the sample photos with known answers |
 | `src/lib/store.ts`, `Account.tsx` | Pets kept in the browser or in an account, and sign-in |
 | `api/session.ts` | Sign-in by emailed code |
 | `api/pets.ts` | Save, list, report and remove your own pets |

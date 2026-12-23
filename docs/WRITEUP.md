@@ -4,7 +4,7 @@
 
 *Pulang* is Malay for "come home".
 
-- **Try it:** https://pulang-pets.vercel.app (no account needed)
+- **Try it:** https://pulang-pets.vercel.app/#/pets?try (a guided try-out with a sample pet, no account needed)
 - **Video (1:44):** https://youtu.be/8E8XsUU4p9o
 - **Notebook:** https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo
 - **Code:** https://github.com/yuan05-afk/pulang
@@ -30,9 +30,15 @@ For PetFinder.my this is a new kind of member: someone who already has a pet and
 
 ## Test it in one minute
 
+**No pet with you?** Press **Try it with a sample pet**. A guide takes you from the owner, to the finder, to the membership that pays for care. It uses the real pages and the real model, on photos the model never trained on.
+
+**With your own photos:**
+
 1. In **My pets**, add a photo of any dog or cat and press **Report missing**.
 2. In **Check a photo**, upload a *different* photo of the same animal.
 3. Then try a stranger. If nothing is close, the site says so.
+
+**See it fail too.** On **Check a photo**, press **No photo? Use ours**. We know who each sample pet is, so the site says when the model is right and when it is wrong.
 
 The first check downloads about 29 MB.
 

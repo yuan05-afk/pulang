@@ -35,6 +35,7 @@ Plain, short, kind. The pets joke; the page never jokes about a lost pet. Say cl
 
 ## Feedback
 Every action answers, where the person is looking.
-- Something finished: one short white message (`notify`) with a green tick. Top on laptops, bottom on phones. It says what changed and, when useful, what to do next. It leaves after 7 seconds and never covers a form.
+- New here: a dark bar at the bottom (`Guide`) with one step at a time. It says what to press, marks that button in green, and can press it for you. It opens only when asked and can be closed at any step. Results of our own photos are marked right or wrong, a visitor's never are.
+- Something finished: one short white message (`notify`) with a green tick. Top on laptops, bottom on phones (top while the guide is open). It says what changed and, when useful, what to do next. It leaves after 7 seconds and never covers a form.
 - Something failed: the reason and the next step. Next to the field if there is one, otherwise in a message that stays until it is closed.
 - Something is slow: the button says what it is doing, and long downloads show a percentage.

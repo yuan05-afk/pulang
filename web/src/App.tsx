@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Guide, startPet } from './lib/guide'
 import { morph } from './lib/motion'
 import { Notice } from './lib/notice'
 import { openAccount, useStore } from './lib/store'
@@ -35,6 +36,8 @@ export default function App() {
     const f = () => { const r = route(); if (r === now.current) return; now.current = r; morph(() => { setAt(r); scrollTo({ top: 0, behavior: 'instant' }) }); main.current?.focus({ preventScroll: true }) }
     addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
   }, [])
+  const { mine } = useStore()
+  useEffect(() => { const f = () => { if (location.hash === '#/pets?try') { history.replaceState(null, '', '#/pets'); startPet(mine) } }; f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [mine]) // a link that starts the guide
   useEffect(() => { openAccount() }, [])
   const Page = PAGES[at]
   return <>
@@ -45,6 +48,7 @@ export default function App() {
       <div className="bar-end"><Me /><a className="btn small" href="#/check" aria-current={at === 'check' ? 'page' : undefined}>Check a photo</a></div>
     </header>
     <Notice />
+    <Guide at={at} />
     <main id="main" ref={main} tabIndex={-1}><Page key={at} /></main>
     <footer className="foot">
       <p className="foot-name">Pulang means “come home” in Malay.</p>

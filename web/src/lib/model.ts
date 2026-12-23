@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { api } from './store'
 import { VERSION } from './version'
 
-export type Pet = { id: string; name: string; kind: 'dog' | 'cat'; about: string; area: string; photos: string[]; lost: boolean; mine?: boolean }
+export type Pet = { id: string; name: string; kind: 'dog' | 'cat'; about: string; area: string; photos: string[]; lost: boolean; mine?: boolean; sample?: boolean }
 export type Match = { pet: Pet; score: number; photo: string; level: 'strong' | 'possible' }
 export type Mine = { pet: Pet; vectors: number[][] }
 export type Step = 'load' | 'find' | 'read' | 'compare'
