@@ -54,3 +54,21 @@ test('the guide fits the screen and leaves the main button of each page reachabl
     await page.evaluate(() => scrollTo(0, 1e6)); const foot = await page.locator('.foot').evaluate(e => e.getBoundingClientRect().bottom); expect(foot, `the page end is above the guide at ${w}`).toBeLessThanOrEqual((await guide(page).boundingBox())!.y + 62)
   }
 })
+
+test('nothing is wider than a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const h of ['', 'check', 'pets', 'join', 'how']) { await page.goto('/#/' + h); await expect(page.locator('h1').first()).toBeVisible(); await page.waitForTimeout(400); expect(await page.evaluate(() => document.documentElement.scrollWidth), `#/${h}`).toBeLessThanOrEqual(320) }
+})
+
+const breakWorker = (page: Page) => page.addInitScript(() => { const post = Worker.prototype.postMessage; let broken = true; addEventListener('mend', () => { broken = false }); Worker.prototype.postMessage = function (this: Worker, m: { id: number }, ...a: []) { if (broken) setTimeout(() => this.dispatchEvent(new MessageEvent('message', { data: { id: m.id, error: 'Could not load the model' } }))); else post.call(this, m, ...a) } as typeof post })
+
+test('when the photo check cannot load, the guide says why and can try again', async ({ page }) => {
+  await breakWorker(page)
+  await page.goto('/#/pets?try'); await press(page, 'Use the photos'); await expect(guide(page)).toContainText('did not finish loading', slow)
+  await page.evaluate(() => dispatchEvent(new Event('mend'))); await press(page, 'Try again'); await expect(guide(page).getByRole('button', { name: 'Save pet' })).toBeVisible(slow)
+})
+
+test('a check that fails at once goes back to the start and says why', async ({ page }) => {
+  await breakWorker(page); await page.goto('/#/check'); await page.setInputFiles('#photo', 'public/demo/tour-d768c4324-2.jpg')
+  await expect(page.getByRole('alert')).toContainText('did not finish loading'); await expect(page.locator('h1')).toHaveText('Check a photo')
+})

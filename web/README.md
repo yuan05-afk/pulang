@@ -5,7 +5,7 @@ React, TypeScript and Vite, with three small services in `api/` that run on Verc
 ```sh
 npm install
 npm run dev           # the site and api/ together, on http://localhost:5173
-npm test              # browser tests, using installed Chrome. SITE=<address> tests a hosted copy
+npm test              # browser tests in installed Chrome and in Safari's engine (once: npx playwright install webkit). SITE=<address> tests a hosted copy
 npm run build
 ```
 

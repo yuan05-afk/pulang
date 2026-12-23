@@ -250,7 +250,7 @@ Turn on Neon Auth for the database branch, then run [`web/db/schema.sql`](web/db
 ```bash
 npm run build                                   # type check and production build
 npm run lint
-npm test                                        # browser tests on phone and desktop sizes
+npm test                                        # browser tests on phone and desktop sizes, and in Safari's engine
 SITE=https://pulang-pets.vercel.app npm test    # the same tests on the live site, except the account tests
 ```
 

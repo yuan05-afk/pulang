@@ -67,12 +67,12 @@ export function Segments<T extends string>({ value, options, onChange, label }: 
       onKeyDown={e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + options.length) % options.length; onChange(options[j][0]); (e.currentTarget.parentElement!.querySelectorAll('button')[j]).focus() }}>{t}</button>)}</div>
 }
 
-/** Cross-fades between views; a photo with the same transition name travels from one view to the next. */
-export function morph(change: () => void) {
+/** Cross-fades between views; a photo with the same transition name travels from one view to the next. Wait for it before changing the view again. */
+export async function morph(change: () => void) {
   const d = document as Document & { startViewTransition?: (f: () => void) => Record<'ready' | 'finished' | 'updateCallbackDone', Promise<void>> }
   if (!d.startViewTransition || calm() || document.hidden) { change(); return }
   const t = d.startViewTransition(() => flushSync(change)), skipped = () => {} // a newer change may cut this one short, which is fine
-  t.ready.catch(skipped); t.finished.catch(skipped)
+  t.ready.catch(skipped); t.finished.catch(skipped); await t.updateCallbackDone
 }
 
 /** Counts up to a number once it is on screen. */

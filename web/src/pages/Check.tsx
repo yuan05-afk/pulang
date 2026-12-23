@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ownPhoto, showing, stopGuide, taken, trySample, useGuide } from '../lib/guide'
+import { failed, ownPhoto, showing, stopGuide, taken, trySample, useGuide } from '../lib/guide'
 import { usePets, useSamples, type Sample } from '../lib/hooks'
 import { Icon } from '../lib/icons'
 import { about, fingerprint, search, useProgress, warmUp, type Match, type Step } from '../lib/model'
@@ -23,7 +23,7 @@ export default function Check() {
     const id = ++run.current, live = () => id === run.current; setError(''); if (!ours) ownPhoto()
     try {
       const img = await openPhoto(file), photo = shrink(img), t0 = performance.now(); if (!live()) return
-      morph(() => { showing('busy'); setView({ step: 'busy', photo, now: 'load' }); scrollTo({ top: 0, behavior: 'instant' }) })
+      await morph(() => { showing('busy'); setView({ step: 'busy', photo, now: 'load' }); scrollTo({ top: 0, behavior: 'instant' }) }); if (!live()) return
       const { vector } = await fingerprint(img, now => { if (live()) setView(v => v.step === 'busy' ? { ...v, now } : v) })
       const found = await search(vector, mine); if (!live()) return
       setView(v => v.step === 'busy' ? { ...v, now: 'compare' } : v)
@@ -31,7 +31,8 @@ export default function Check() {
       morph(() => { showing('done', found.matches, ours?.sample); setView({ step: 'done', photo, ...found, ours: !!ours }); scrollTo({ top: 0, behavior: 'instant' }) })
     } catch (e) {
       if (!live()) return
-      showing('start'); if (ours?.sample) stopGuide(); setView({ step: 'start' }); setError(e instanceof Error && e.name === 'PhotoError' ? e.message : 'The photo check could not start. Check your connection and try again.')
+      const why = e instanceof Error && e.name === 'PhotoError' ? e.message : 'The photo check could not start. Check your connection and try again.'
+      showing('start'); if (ours?.sample) stopGuide(); else failed(why); setView({ step: 'start' }); setError(why)
     }
   }, [mine])
   const { want } = guide

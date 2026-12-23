@@ -2,12 +2,12 @@
 import * as ort from 'onnxruntime-web/wasm'
 import engine from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { pixels, type Pixels } from './pixels'
 import { VERSION } from './version'
 
 /** Runs away from the page, so animations stay smooth. Browsers shrink photos in their own ways, so every step is
  *  written out here to give the same numbers as model/crop_pets.py and model/common.py. */
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], CUT = 320, CROP = 256, SIZE = 224, BYTES = 28_080_000 // both model files together, for the percentage only
-type Pixels = { w: number; h: number; c: number; d: Float32Array }
 let ready: Promise<{ cutter: ort.InferenceSession; model: ort.InferenceSession }> | null = null
 const load = () => ready ??= (async () => {
   ort.env.wasm.wasmPaths = { mjs: engine, wasm } // extra threads must start the engine's own file; bundled, they would start a copy of this one and hang
@@ -23,14 +23,6 @@ const load = () => ready ??= (async () => {
   const [cutter, model] = await Promise.all([open('/models/find-animal.onnx'), open(`/models/photo-check.onnx?v=${VERSION}`)])
   postMessage({ loaded: 1 }); return { cutter, model }
 })().catch(e => { ready = null; throw e })
-
-function pixels(img: ImageBitmap): Pixels {
-  const k = Math.min(1, 1280 / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k))
-  const g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })!; g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h)
-  const s = g.getImageData(0, 0, w, h).data, d = new Float32Array(w * h * 3)
-  for (let i = 0, j = 0; i < s.length; i += 4) { d[j++] = s[i]; d[j++] = s[i + 1]; d[j++] = s[i + 2] }
-  return { w, h, c: 3, d }
-}
 
 /** Smooth resize that averages every pixel it covers (Pillow's BILINEAR). */
 function resize(p: Pixels, W: number, H: number): Pixels {
@@ -91,9 +83,9 @@ function box({ d: m }: Pixels, w: number, h: number) {
   return { x: (x0 + x1 - side) / 2, y: (y0 + y1 - side) / 2, side }
 }
 
-async function read(id: number, img: ImageBitmap) {
+async function read(id: number, img: ImageBitmap | Pixels) {
   const { cutter, model } = await load(), say = (step: string) => postMessage({ id, step })
-  say('find'); const p = pixels(img), m = await outline(p, cutter), b = box(m, p.w, p.h); let pet: Pixels, mask: Pixels | null = null
+  say('find'); const p = 'd' in img ? img : pixels(img), m = await outline(p, cutter), b = box(m, p.w, p.h); let pet: Pixels, mask: Pixels | null = null
   if (b) {
     const k = Math.max(1, Math.floor(b.side / (CROP * 1.5))), sx = CUT / p.w, sy = CUT / p.h
     pet = cut(reduce(p, k), b.x / k, b.y / k, b.side / k, b.side / k, 128, true); mask = resize(cut(m, b.x * sx, b.y * sy, b.side * sx, b.side * sy, 0, false), SIZE, SIZE)
@@ -104,7 +96,7 @@ async function read(id: number, img: ImageBitmap) {
 }
 
 let line: Promise<unknown> = Promise.resolve() // one photo at a time
-self.onmessage = ({ data }: MessageEvent<{ id: number; img?: ImageBitmap }>) => {
+self.onmessage = ({ data }: MessageEvent<{ id: number; img?: ImageBitmap | Pixels }>) => {
   line = line.then(async () => {
     try { if (!data.img) await load(); postMessage({ id: data.id, vector: data.img ? await read(data.id, data.img) : null }) }
     catch (e) { postMessage({ id: data.id, error: e instanceof Error ? e.message : String(e) }) }

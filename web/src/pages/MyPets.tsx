@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react'
-import { formIs, samplePhotos, startPet, useGuide } from '../lib/guide'
+import { failed, formIs, samplePhotos, startPet, useGuide } from '../lib/guide'
 import { useTour } from '../lib/hooks'
 import { Icon } from '../lib/icons'
 import { about, fingerprint, useProgress } from '../lib/model'
@@ -36,8 +36,8 @@ export default function MyPets() {
   async function fill() {
     if (!tour || busy.length) return
     if (!guided) startPet(mine)
-    setError(''); setShots([null, null, null]); setBusy([0, 1, 2]); setName(tour.name); setKind(tour.kind); setMark(tour.about); setArea(tour.area)
-    try { setShots(await samplePhotos(tour.photos)) } catch { setError('The sample photos did not load. Please try again.') }
+    setError(''); failed(''); setShots([null, null, null]); setBusy([0, 1, 2]); setName(tour.name); setKind(tour.kind); setMark(tour.about); setArea(tour.area)
+    try { setShots(await samplePhotos(tour.photos)) } catch (e) { const why = e instanceof Error && e.name === 'PhotoError' ? e.message : 'The sample photos did not load. Please try again.'; setError(why); failed(why) }
     setBusy([])
   }
   const clear = () => { setShots([null, null, null]); setName(''); setMark(''); setArea(''); setError(''); setAdding(false) }

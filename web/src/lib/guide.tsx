@@ -10,8 +10,8 @@ import { removePet, useStore } from './store'
 /** Two guides for people without a pet at hand. "tests" checks our sample photos one by one. "pet" follows a sample pet from its owner to its finder.
     Both use the real pages and the real photo check. The guide only says what to press next, or presses it for you. */
 type Want = { photo: string; sample?: Sample }
-type State = { on: 'tests' | 'pet' | null; test: number; view: 'start' | 'busy' | 'done' | 'sent'; top: string | null; right: boolean; told: boolean; form: 'empty' | 'busy' | 'ready'; want: Want | null; tried: Record<number, boolean> }
-const KEY = 'pulang-guide', idle: State = { on: null, test: 0, view: 'start', top: null, right: false, told: false, form: 'empty', want: null, tried: {} }
+type State = { on: 'tests' | 'pet' | null; test: number; view: 'start' | 'busy' | 'done' | 'sent'; top: string | null; right: boolean; told: boolean; form: 'empty' | 'busy' | 'ready'; why: string; want: Want | null; tried: Record<number, boolean> }
+const KEY = 'pulang-guide', idle: State = { on: null, test: 0, view: 'start', top: null, right: false, told: false, form: 'empty', why: '', want: null, tried: {} }
 let now: State = { ...idle, on: sessionStorage.getItem(KEY) ? 'pet' : null }
 const subs = new Set<() => void>()
 function set(next: Partial<State>) { now = { ...now, ...next }; if (now.on === 'pet') sessionStorage.setItem(KEY, '1'); else sessionStorage.removeItem(KEY); subs.forEach(f => f()) }
@@ -24,13 +24,15 @@ export function tryPhoto(photo: string) { hush(); set({ want: { photo } }); go('
 export function trySample(sample: Sample, test: number) { hush(); set({ want: { photo: sample.photo, sample }, on: 'tests', test, view: 'busy' }); if (!location.hash.startsWith('#/check')) go('#/check') }
 export const taken = () => set({ want: null })
 export const formIs = (form: State['form']) => { if (now.form !== form) set({ form }) }
+/** Something went wrong on the page. The guide says so too, because it may cover the message. */
+export const failed = (why: string) => set({ why })
 export function startPet(mine: Mine[]) { const old = mine.find(isSample); if (old) removePet(old.pet.id); warmUp(); set({ ...idle, on: 'pet', tried: now.tried }); go('#/pets') }
 export const stopGuide = () => set({ on: null, view: now.view })
 
 /** The check page says what is on screen. For our own photos we know the right answer, so we can say if the check was right. */
 export const showing = (view: State['view'], matches: Match[] = [], sample?: Sample) => {
   const top = matches[0]?.pet.name ?? null, right = !!sample && top === sample.answer
-  set({ view, top, right, told: now.told || view === 'sent', ...view === 'done' && sample && now.on === 'tests' ? { tried: { ...now.tried, [now.test]: right } } : {} })
+  set({ view, top, right, why: '', told: now.told || view === 'sent', ...view === 'done' && sample && now.on === 'tests' ? { tried: { ...now.tried, [now.test]: right } } : {} })
 }
 /** Someone chose their own photo, so the sample tests are over. */
 export const ownPhoto = () => { if (now.on === 'tests') set({ on: null }) }
@@ -58,13 +60,14 @@ export function Guide({ at }: { at: string }) {
     if (g.told) return at === 'join'
       ? { step: 6, of, title: 'This is what pays for rescue care', text: `${n}’s owner would pay RM10 a month, and RM9 of it is left for care. Nothing is charged here.`, act: ['Finish', finish] }
       : { step: 5, of, title: `${n} is going home`, text: 'Checking and reporting are free. Next, see how owners like this one help rescue animals.', act: ['See membership', () => go('#/join')] }
-    if (!pet) return { step: 1, of, title: `Pretend ${n} is your cat`, photo: tour!.photos[0], ...at !== 'pets' || g.form === 'empty' ? { text: 'Owners add photos before anything goes wrong. We have some of ' + n + ' for you.', act: back('pets', 'Go to My pets') ?? ['Use the photos', press] as Say['act'] }
+    if (!pet) return { step: 1, of, title: `Pretend ${n} is your cat`, photo: tour!.photos[0], ...at === 'pets' && g.form === 'empty' && g.why ? { text: g.why, tone: 'wrong' as const, act: ['Try again', press] as Say['act'] } : at !== 'pets' || g.form === 'empty' ? { text: 'Owners add photos before anything goes wrong. We have some of ' + n + ' for you.', act: back('pets', 'Go to My pets') ?? ['Use the photos', press] as Say['act'] }
       : g.form === 'busy' ? { text: 'The photo check is reading the three photos. The first time takes a little longer.' } : { text: 'The photos are ready. Save the pet, and it can be found if it ever goes missing.', act: ['Save pet', press] as Say['act'] } }
     if (!pet.pet.lost) return { step: 2, of, title: `Oh no, ${n} got out`, text: 'Press Report missing, so people who find a cat can look for a match.', photo: pet.pet.photos[0], act: back('pets', 'Go to My pets') ?? ['Report missing', press] }
     if (at === 'check' && g.view === 'busy') return { step: 3, of, title: 'Checking a new photo', text: `A different photo, in a different place. The check does not know it is ${n}.` }
     if (at === 'check' && g.view === 'done') return g.top === n
       ? { step: 4, of, title: `It found ${n}`, text: 'Compare the two photos, then tell the owner. The message is simulated.', tone: 'right', act: [`Tell ${n}’s owner`, press] }
       : { step: 4, of, title: `It did not put ${n} first`, text: 'That can happen. Try the stranger’s photo again.', tone: 'wrong', act: ['Try again', () => tryPhoto(tour!.found)] }
+    if (at === 'check' && g.why) return { step: 3, of, title: 'That photo was not checked', text: g.why, tone: 'wrong', act: ['Try again', () => tryPhoto(tour!.found)] }
     return { step: 3, of, title: 'Now you are a stranger', text: 'You see a ginger cat on some stairs and take this photo. Who is it?', photo: tour!.found, act: ['Check this photo', () => tryPhoto(tour!.found)] }
   }
   async function finish() { set({ ...idle, tried: now.tried }); if (pet) await removePet(pet.pet.id); notify('That is the whole journey', `${tour!.name} was a sample and is removed. Now try it with a pet you know.`, { link: ['#/check', 'Check a photo'] }) }

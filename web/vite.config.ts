@@ -9,6 +9,7 @@ const headers = Object.fromEntries(host.headers[0].headers.filter(h => h.key.sta
 /** Runs the files in api/ on the development server, the way Vercel does. */
 const api = (): Plugin => ({
   name: 'api', configureServer(server) {
+    server.middlewares.use((req, _, next) => { delete req.headers['if-none-match']; next() }) // a short "not changed" answer has no headers, and Safari then blocks the worker
     Object.assign(process.env, loadEnv('development', import.meta.dirname, ''))
     server.middlewares.use('/api', async (req, res) => {
       const url = new URL(req.originalUrl!, `http://${req.headers.host}`), file = `${import.meta.dirname}/api/${url.pathname.slice(5)}.ts`

@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { PhotoError } from './photo'
+import { pixels } from './pixels'
 import { api } from './store'
 import { VERSION } from './version'
 
@@ -12,19 +14,23 @@ type Meta = { dim: number; cuts: Record<Pet['kind'], Cut[]>; lead: Record<Pet['k
 
 export const about = (p: Pet) => [p.about, p.area].filter(Boolean).map(t => t.replace(/\.$/, '') + '.').join(' ')
 
+/** Says what really went wrong: the connection, or a browser that cannot run the check. */
+const sorry = (e: string) => new PhotoError(!navigator.onLine || /could not load|fetch|load failed|network|imported module/i.test(e) ? 'The photo check did not finish loading. Check your connection and try again.' : 'This browser could not run the photo check. Please update it, or try another browser.')
 let worker: Worker | null = null, next = 0, loaded = 0
 const subs = new Set<() => void>()
 /** How much of the photo checker is here, from 0 to 1. */
 export const useProgress = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => loaded)
 const waiting = new Map<number, { ok: (v: Float32Array | null) => void; no: (e: Error) => void; step?: (s: Step) => void }>()
+/** Late news from a stopped worker must not reach the next one. */
+function stop() { if (worker) { worker.onmessage = worker.onerror = null; worker.terminate(); worker = null } }
 function ask(img: ImageBitmap | null, step?: (s: Step) => void) {
   if (!worker) {
     worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
-    worker.onmessage = ({ data }) => { if (data.loaded !== undefined) { loaded = data.loaded; subs.forEach(f => f()); return } const w = waiting.get(data.id); if (!w) return; if (data.step) { w.step?.(data.step); return } waiting.delete(data.id); if (data.error) w.no(new Error(data.error)); else w.ok(data.vector) }
-    worker.onerror = () => { waiting.forEach(w => w.no(new Error('The photo check stopped.'))); waiting.clear(); worker?.terminate(); worker = null }
+    worker.onmessage = ({ data }) => { if (data.loaded !== undefined) { loaded = data.loaded; subs.forEach(f => f()); return } const w = waiting.get(data.id); if (!w) return; if (data.step) { w.step?.(data.step); return } waiting.delete(data.id); if (!data.error) { w.ok(data.vector); return } console.warn('photo check:', data.error); w.no(sorry(data.error)); if (!waiting.size) stop() } // the engine cannot start twice in one worker
+    worker.onerror = () => { waiting.forEach(w => w.no(new PhotoError('The photo check stopped. Please try again.'))); waiting.clear(); stop() }
   }
   const id = next++
-  return new Promise<Float32Array | null>((ok, no) => { waiting.set(id, { ok, no, step }); worker!.postMessage({ id, img }) })
+  return new Promise<Float32Array | null>((ok, no) => { waiting.set(id, { ok, no, step }); worker!.postMessage({ id, img: img && typeof OffscreenCanvas === 'undefined' ? pixels(img) : img }) })
 }
 /** Starts the download early, so the first check is quicker. */
 export const warmUp = () => { ask(null).catch(() => {}); demo().catch(() => {}) }
