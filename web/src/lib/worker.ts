@@ -11,7 +11,8 @@ const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], CUT = 320, CROP
 let ready: Promise<{ cutter: ort.InferenceSession; model: ort.InferenceSession }> | null = null
 const load = () => ready ??= (async () => {
   ort.env.wasm.wasmPaths = { mjs: engine, wasm } // extra threads must start the engine's own file; bundled, they would start a copy of this one and hang
-  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1
+  const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent) // and every browser on an iPhone. With four threads its page crashed in 11 of 52 test runs, with one in none of 39
+  ort.env.wasm.numThreads = self.crossOriginIsolated && !safari ? Math.min(4, navigator.hardwareConcurrency || 1) : 1
   let got = 0, said = -1
   const open = async (u: string) => { // read in pieces, so the page can show how far the download is
     const r = await fetch(u); if (!r.ok || !r.body) throw new Error(`Could not load ${u}`)

@@ -171,7 +171,7 @@ With 694 dogs and 483 cats to choose from. A *perfect* search form, with both br
 - **"Same listing" stands in for "same animal".** Many photos of one pet were taken on the same day, so real searches will be harder.
 - **Lookalikes are the main weakness.** Dogs of one plain brown colour did worst: the right dog was in the first five 79% of the time, against 89% for all dogs. Pets of one litter can also look almost the same, but the data doesn't name litters, so we could not measure that.
 - **It does not measure reunions or donations.** No real owner has used Pulang yet.
-- **Speed:** on the development laptop, a first visit to the live site took 5 to 24 seconds to an answer in two tries, nearly all of it a 29 MB download, shown as a percentage. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each. Phones and slow connections have not been measured.
+- **Speed:** on the development laptop, a first visit to the live site took 5 to 24 seconds to an answer in two tries, nearly all of it a 29 MB download, shown as a percentage. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each in Chrome, and about 1.9 in Safari's engine, which uses one processor thread because its page sometimes crashed with four. Real phones have not been measured.
 
 How to rerun everything: [`model/README.md`](model/README.md). The [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo) repeats this test from a clean start. Its numbers are within about three points of the ones here.
 
