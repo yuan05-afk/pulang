@@ -58,6 +58,8 @@ test('the guide fits the screen and leaves the main button of each page reachabl
 test('nothing is wider than a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   for (const h of ['', 'check', 'pets', 'join', 'how']) { await page.goto('/#/' + h); await expect(page.locator('h1').first()).toBeVisible(); await page.waitForTimeout(400); expect(await page.evaluate(() => document.documentElement.scrollWidth), `#/${h}`).toBeLessThanOrEqual(320) }
+  await page.goto('/#/check'); await page.getByRole('button', { name: 'No photo? Use ours' }).click(); await expect(page.locator('.others li').first()).toBeVisible(slow); await page.waitForTimeout(400)
+  expect(await page.evaluate(() => Math.max(...[...document.querySelectorAll('.results *')].map(e => e.getBoundingClientRect().right)))).toBeLessThanOrEqual(320)
 })
 
 const breakWorker = (page: Page) => page.addInitScript(() => { const post = Worker.prototype.postMessage; let broken = true; addEventListener('mend', () => { broken = false }); Worker.prototype.postMessage = function (this: Worker, m: { id: number }, ...a: []) { if (broken) setTimeout(() => this.dispatchEvent(new MessageEvent('message', { data: { id: m.id, error: 'Could not load the model' } }))); else post.call(this, m, ...a) } as typeof post })
