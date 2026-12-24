@@ -6,7 +6,7 @@ from kokoro_onnx import Kokoro
 from faster_whisper import WhisperModel
 model, voices, film = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]); voice = sys.argv[4] if len(sys.argv) > 4 else "af_heart"; speed = float(sys.argv[5]) if len(sys.argv) > 5 else 1.1; R = 24000
 norm = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
-SAY = {"5": "five", "10": "ten", "89": "eighty nine", "%": "percent", "83": "eighty three", "187": "a hundred and eighty seven", "151": "a hundred and fifty one", "000": "thousand", "32": "thirty two", "1": "one"}
+SAY = {"5": "five", "10": "ten", "89": "eighty nine", "%": "percent", "83": "eighty three", "187": "a hundred and eighty seven", "151": "a hundred and fifty one", "000": "thousand", "32": "thirty two", "1": "one", "467": "four hundred and sixty seven", "6": "six", "9": "nine"}
 k = Kokoro(model, voices); w = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=6); track, cues, t = [np.zeros(int(.3 * R), np.float32)], {}, .3; worst = 0
 for s in json.load(open(pathlib.Path(__file__).parent / "script.json", encoding="utf-8")):
     a, r = k.create(s["text"].replace("Pulang", "Poo-lahng"), voice=voice, speed=speed, lang="en-us"); assert r == R; a = a.astype(np.float32)

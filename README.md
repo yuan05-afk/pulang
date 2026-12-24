@@ -237,7 +237,7 @@ More in [data, models and rights](docs/DATA.md).
 | Find-me check, automatic search while the site is open, posters | Working |
 | Payments, gifts, sponsors, messages to owners | Simulated |
 | Test on real phones and slow connections | Next |
-| [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo), [video](https://youtu.be/8E8XsUU4p9o) and [writeup](docs/WRITEUP.md) | Done |
+| [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo), [video](https://youtu.be/54VzJKPtdEQ) and [writeup](docs/WRITEUP.md) | Done |
 
 **Before real use:** sign-in emails from Pulang's own address (the demo uses Neon's shared sender), a way to report misuse, alerts by email or phone when the site is closed, real payments, and a trial with a rescue group.
 

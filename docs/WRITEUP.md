@@ -5,7 +5,7 @@
 *Pulang* is Malay for "come home".
 
 - **Try it:** https://pulang-pets.vercel.app/#/pets?try (a guided try-out with a sample pet, no account needed)
-- **Video (1:44):** https://youtu.be/8E8XsUU4p9o
+- **Video (2:04):** https://youtu.be/54VzJKPtdEQ
 - **Notebook:** https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo
 - **Code:** https://github.com/yuan05-afk/pulang
 

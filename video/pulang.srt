@@ -1,183 +1,235 @@
 1
-00:00:00,300 --> 00:00:01,379
+00:00:00,300 --> 00:00:01,240
 You found a dog.
 
 2
-00:00:01,379 --> 00:00:02,653
+00:00:01,240 --> 00:00:02,384
 It can't tell you its name.
 
 3
-00:00:03,238 --> 00:00:04,453
+00:00:02,967 --> 00:00:04,022
 But one photo can.
 
 4
-00:00:05,110 --> 00:00:06,209
+00:00:04,689 --> 00:00:05,748
 This is Pulang.
 
 5
-00:00:06,209 --> 00:00:07,812
+00:00:05,748 --> 00:00:07,253
 In Malay, it means come home.
 
 6
-00:00:08,603 --> 00:00:10,944
+00:00:08,054 --> 00:00:10,314
 It starts before anything goes wrong.
 
 7
-00:00:10,944 --> 00:00:12,523
-An owner adds a photo of their pet,
+00:00:10,314 --> 00:00:12,234
+An owner adds a few photos of their pet,
 
 8
-00:00:12,523 --> 00:00:13,823
+00:00:12,234 --> 00:00:13,095
 and that's it.
 
 9
-00:00:13,823 --> 00:00:14,724
+00:00:13,095 --> 00:00:13,995
 He's ready.
 
 10
-00:00:15,103 --> 00:00:16,583
-If he ever goes missing,
+00:00:14,362 --> 00:00:16,663
+But would a stranger's photo find him?
 
 11
-00:00:16,583 --> 00:00:18,019
-one tap puts him on the list.
+00:00:16,663 --> 00:00:17,763
+Members can check.
 
 12
-00:00:18,710 --> 00:00:20,550
-Then a stranger finds him.
+00:00:17,763 --> 00:00:20,943
+We compare him with four hundred and sixty seven other dogs.
 
 13
-00:00:20,550 --> 00:00:22,611
-No account, and no app to install.
+00:00:20,943 --> 00:00:22,129
+And he's easy to find!
 
 14
-00:00:22,611 --> 00:00:23,606
-Just one photo.
+00:00:22,963 --> 00:00:24,623
+If one photo is too weak,
 
 15
-00:00:24,202 --> 00:00:28,361
-First, the background disappears, so only the animal matters.
+00:00:24,623 --> 00:00:25,966
+it tells you which one to change.
 
 16
-00:00:28,361 --> 00:00:30,121
-His markings become numbers.
+00:00:26,754 --> 00:00:28,175
+If he ever goes missing,
 
 17
-00:00:30,121 --> 00:00:32,409
-And the closest pet rises to the top!
+00:00:28,175 --> 00:00:29,539
+one tap puts him on the list.
 
 18
-00:00:33,020 --> 00:00:34,579
-A very close match!
+00:00:30,233 --> 00:00:31,893
+Then a stranger finds him.
 
 19
-00:00:34,579 --> 00:00:36,520
-These photos were taken two months apart,
+00:00:31,893 --> 00:00:33,832
+No account, and no app to install.
 
 20
-00:00:36,520 --> 00:00:37,884
-and it still found him.
+00:00:33,832 --> 00:00:34,822
+Just one photo.
 
 21
-00:00:38,539 --> 00:00:40,780
-His owner takes one look and says yes.
+00:00:35,424 --> 00:00:39,384
+First, the background disappears, so only the animal matters.
 
 22
-00:00:40,780 --> 00:00:41,679
-He's going home.
+00:00:39,384 --> 00:00:41,125
+His markings become numbers.
 
 23
-00:00:44,960 --> 00:00:45,939
-And if nobody is close,
+00:00:41,125 --> 00:00:43,371
+And the closest pet rises to the top!
 
 24
-00:00:45,939 --> 00:00:47,100
-it says so.
+00:00:43,966 --> 00:00:45,347
+A very close match!
 
 25
-00:00:47,100 --> 00:00:48,000
-No false hope.
+00:00:45,347 --> 00:00:47,506
+These photos were taken two months apart,
 
 26
-00:00:48,673 --> 00:00:50,573
-So, does it really work?
+00:00:47,506 --> 00:00:48,488
+and it still found him.
 
 27
-00:00:50,573 --> 00:00:55,152
-It learned from thirty two thousand photos of real adoption listings.
+00:00:49,145 --> 00:00:51,185
+His owner takes one look and says yes.
 
 28
-00:00:55,152 --> 00:00:57,813
-Then we tested it on pets from rescuers it had never
+00:00:51,185 --> 00:00:52,085
+He's going home.
 
 29
-00:00:57,813 --> 00:00:58,792
-seen.
+00:00:55,286 --> 00:00:56,226
+And if nobody is close,
 
 30
-00:00:58,792 --> 00:01:01,573
-The right dog was in the top five eighty nine percent
+00:00:56,226 --> 00:00:57,326
+it says so.
 
 31
-00:01:01,573 --> 00:01:02,813
-of the time.
+00:00:57,326 --> 00:00:58,226
+No false hope.
 
 32
-00:01:02,813 --> 00:01:04,361
-The right cat, eighty three.
+00:00:58,808 --> 00:01:00,709
+But the finder can leave the photo.
 
 33
-00:01:05,058 --> 00:01:06,897
-Lookalikes can still fool it.
+00:01:00,709 --> 00:01:02,628
+So when the owner reports their pet,
 
 34
-00:01:06,897 --> 00:01:08,986
-That's why only the owner can say yes.
+00:01:02,628 --> 00:01:03,982
+it's already there, waiting.
 
 35
-00:01:09,668 --> 00:01:12,347
-Finding a pet is always free.
+00:01:04,777 --> 00:01:06,477
+So, does it really work?
 
 36
-00:01:12,347 --> 00:01:14,888
-Owners pay about ten ringgit a month to keep their own
+00:01:06,477 --> 00:01:10,736
+It learned from thirty two thousand photos of real adoption listings.
 
 37
-00:01:14,888 --> 00:01:19,188
-pet easy to find, and what's left feeds and treats rescue animals.
+00:01:10,736 --> 00:01:14,156
+Then we tested it on pets from rescuers it had never seen.
 
 38
-00:01:19,865 --> 00:01:21,725
-The check runs on the phone,
+00:01:14,156 --> 00:01:16,277
+The right dog was in the top five eighty nine
 
 39
-00:01:21,725 --> 00:01:24,286
-so there's no model server to pay for.
+00:01:16,277 --> 00:01:17,956
+percent of the time.
 
 40
-00:01:24,286 --> 00:01:27,325
-We forecast a hundred and eighty seven ringgit a month from
+00:01:17,956 --> 00:01:19,423
+The right cat, eighty three.
 
 41
-00:01:27,325 --> 00:01:29,365
-every thousand users.
+00:01:20,117 --> 00:01:21,736
+Lookalikes can still fool it.
 
 42
-00:01:29,365 --> 00:01:33,397
-With ten thousand users, a hundred and fifty one of that goes to care.
+00:01:21,736 --> 00:01:23,665
+That's why only the owner can say yes.
 
 43
-00:01:33,996 --> 00:01:36,236
-No real money has moved yet.
+00:01:24,341 --> 00:01:26,781
+Finding a pet is always free.
 
 44
-00:01:36,236 --> 00:01:37,546
-Payments here are simulated.
+00:01:26,781 --> 00:01:28,921
+Owners pay ten ringgit a month for that early check,
 
 45
-00:01:38,260 --> 00:01:39,140
-Found a pet?
+00:01:28,921 --> 00:01:31,242
+and for us to keep watch.
 
 46
-00:01:39,140 --> 00:01:39,986
+00:01:31,242 --> 00:01:33,045
+Nine of it is left for rescue animals.
+
+47
+00:01:33,742 --> 00:01:36,647
+So six members could feed a shelter dog for a whole month.
+
+48
+00:01:37,391 --> 00:01:38,730
+And when a pet comes home,
+
+49
+00:01:38,730 --> 00:01:40,191
+its owner can help the next one.
+
+50
+00:01:40,990 --> 00:01:42,771
+The check runs on the phone,
+
+51
+00:01:42,771 --> 00:01:45,131
+so there's no model server to pay for.
+
+52
+00:01:45,131 --> 00:01:47,751
+We forecast a hundred and eighty seven ringgit a month
+
+53
+00:01:47,751 --> 00:01:49,971
+from every thousand users.
+
+54
+00:01:49,971 --> 00:01:52,811
+With ten thousand users, a hundred and fifty one of
+
+55
+00:01:52,811 --> 00:01:53,790
+that goes to care.
+
+56
+00:01:54,375 --> 00:01:56,495
+No real money has moved yet.
+
+57
+00:01:56,495 --> 00:01:57,662
+Payments here are simulated.
+
+58
+00:01:58,365 --> 00:01:59,165
+Found a pet?
+
+59
+00:01:59,165 --> 00:01:59,977
 Let's get it home.
