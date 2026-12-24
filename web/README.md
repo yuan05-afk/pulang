@@ -14,10 +14,14 @@ npm run build
 | `src/pages/` | Home, Check a photo, My pets, Membership, How it works |
 | `src/lib/worker.ts` | The photo check: finds the animal, hides the background, makes 192 numbers |
 | `src/lib/model.ts` | Compares the numbers with stored pets and decides what to show |
+| `src/lib/findable.ts` | The find-me check for members |
+| `src/lib/watch.ts` | Looks for missing pets among found photos, by itself for members |
+| `src/lib/rules.ts` | What counts as a repeat, and how long a found photo is kept. The server uses the same rules |
 | `src/lib/guide.tsx` | The guide for new visitors: the sample pet, and the sample photos with known answers |
 | `src/lib/store.ts`, `Account.tsx` | Pets kept in the browser or in an account, and sign-in |
 | `api/session.ts` | Sign-in by emailed code |
 | `api/pets.ts` | Save, list, report and remove your own pets |
+| `api/found.ts` | Leave, find and take back photos of found pets |
 | `api/search.ts` | Compare a photo's numbers with missing pets |
 | `db/schema.sql` | Database tables |
 | `scripts/get-demo.mjs` | Fetches the demo photos when the site is built |

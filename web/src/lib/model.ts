@@ -50,6 +50,10 @@ export function cutoff(rows: Cut[], n: number) {
   return { strong: mix('strong'), min: mix('min') }
 }
 
+/** How alike a photo must be to be worth showing, when it is one of `n`. */
+export const worthShowing = async (kind: Pet['kind'], n: number) => cutoff((await demo()).meta.cuts[kind], n).min
+export const alike = (a: ArrayLike<number>, b: ArrayLike<number>) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s }
+
 /** Compares with the demo pets, this person's own pets, and every pet reported missing by other people. */
 export async function search(q: Float32Array, mine: Mine[]) {
   const shared = await api<Shared>('search', 'POST', { vector: [...q], model: VERSION }).catch(e => { console.warn('shared list not checked:', e.message); return null })
@@ -66,3 +70,6 @@ export async function search(q: Float32Array, mine: Mine[]) {
   if (top && top.score >= cuts[top.pet.kind].strong && top.score - (next?.score ?? 0) >= meta.lead[top.pet.kind]) top.level = 'strong'
   return { matches: ranked.filter(m => m.score >= cuts[m.pet.kind].min).slice(0, 5), checked: stored('dog') + stored('cat'), alone: !shared }
 }
+
+/** Demo pets with the numbers of their photos, to show the find-me check without an upload. */
+export const demoPets = async (names: string[]) => { const { meta, gallery } = await demo(); return names.map((n): Mine => { const pet = meta.pets.find(p => p.name === n)!; return { pet, vectors: meta.vectors.flatMap((v, i) => v.pet === pet.id ? [[...gallery.subarray(i * meta.dim, (i + 1) * meta.dim)]] : []) } }) }

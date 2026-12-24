@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadPets, type Pet } from './model'
+import { demoPets, loadPets, type Mine, type Pet } from './model'
 
 const cache = new Map<string, Promise<unknown>>()
 const once = <T,>(k: string, f: () => Promise<T>) => { if (!cache.has(k)) cache.set(k, f().catch(e => { cache.delete(k); throw e })); return cache.get(k) as Promise<T> }
@@ -16,6 +16,7 @@ export type Story = { photo: string; cut: string; name: string; bars: number[]; 
 export type Row = { kind: 'Cats' | 'Dogs'; pets: number; steps: { label: string; top5: number; low: number; high: number }[] }
 export type Results = { rows: Row[]; note: string }
 export const usePets = () => useOnce<Pet[]>('pets', loadPets, [])
+export const useExamples = () => useOnce<Mine[]>('examples', () => demoPets(['Hitam', 'Rimau', 'Kelabu']), [])
 export const useSamples = () => useOnce<Sample[]>('samples', json('/demo/samples.json'), [])
 export const useTour = () => useOnce<Tour | null>('tour', json('/demo/tour.json'), null)
 export const useStory = () => useOnce<Story | null>('story', json('/demo/story.json'), null)

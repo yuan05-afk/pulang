@@ -13,10 +13,10 @@ export function Account() {
   const go = async (f: () => Promise<unknown>) => { if (working.current) return; working.current = true; setBusy(true); setError(''); hush(); try { await f() } catch (e) { setError((e as Error).message); requestAnimationFrame(() => { field()?.focus(); field()?.select() }) } working.current = false; setBusy(false) }
   const ask = () => go(async () => { await sendCode(to); morph(() => { setSent(sent ? 'again' : 'once'); setCode('') }); setTimeout(() => field()?.focus(), 60) })
   const enter = (c: string) => go(async () => {
-    const { moved, left, reason, pets } = await signIn(to, c), lost = moved.filter(m => m.pet.lost).map(m => m.pet.name), names = list(moved.map(m => m.pet.name))
+    const { moved, left, reason, photos, pets } = await signIn(to, c), lost = moved.filter(m => m.pet.lost).map(m => m.pet.name), names = list(moved.map(m => m.pet.name))
     scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true })
     if (left.length) notify('You’re signed in, but not every pet was saved', `${list(left)} could not be moved to your account. ${reason} Nothing is lost: sign out to see ${left.length > 1 ? 'them' : left[0]} in this browser.`, { bad: true })
-    else notify('You’re signed in', lost.length ? `${names} ${moved.length > 1 ? 'are' : 'is'} saved in your account. Anyone who checks a photo can now find ${list(lost)}.` : moved.length ? `${names} ${moved.length > 1 ? 'are' : 'is'} now saved in your account.` : pets ? 'Your saved pets are here.' : 'Next, add a photo of your pet.')
+    else notify('You’re signed in', lost.length ? `${names} ${moved.length > 1 ? 'are' : 'is'} saved in your account. Anyone who checks a photo can now find ${list(lost)}.` : moved.length ? `${names} ${moved.length > 1 ? 'are' : 'is'} now saved in your account.` : photos ? 'The photo you left can now be seen by an owner missing a pet like it.' : pets ? 'Your saved pets are here.' : 'Next, add a photo of your pet.')
   })
   const submit = (e: FormEvent) => { e.preventDefault(); if (sent) enter(code); else ask() }
   const type = (v: string) => { setCode(v); setError(''); const c = v.replace(/\D/g, ''); if (c.length === 6 && /^[\d\s]+$/.test(v)) enter(c) } // the last number signs you in

@@ -57,3 +57,5 @@ export function vector(v: unknown) {
 }
 export const text = (v: unknown, max: number) => { if (typeof v !== 'string' || v.trim().length > max) throw new Refusal(400, 'Some of the details are missing or too long.'); return v.trim() }
 export const id = (v: unknown) => { if (typeof v !== 'string' || !/^[0-9a-f-]{36}$/.test(v)) throw new Refusal(400, 'We could not find that pet.'); return v }
+/** A small JPEG, sent as text. */
+export const picture = (v: unknown) => { if (typeof v !== 'string' || v.length > 200_000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(v)) throw new Refusal(400, 'We could not read that photo.'); return v }

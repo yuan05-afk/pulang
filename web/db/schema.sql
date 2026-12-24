@@ -23,6 +23,18 @@ create table pet_photos (
   primary key (pet, n)
 );
 
+-- Photos of found pets that nobody has claimed yet. The API deletes them after 30 days.
+create table found (
+  id uuid primary key default gen_random_uuid(),
+  owner text not null,                       -- neon_auth user id of the finder
+  photo text not null check (length(photo) <= 200000),
+  area text not null default '' check (length(area) <= 40),
+  model text not null,
+  v vector(192) not null,
+  at timestamptz not null default now()
+);
+create index found_recent on found (model, at);
+
 -- Rate limits. "who" is a keyed hash, never an address.
 create table requests (who text not null, what text not null, at timestamptz not null default now());
 create index requests_recent on requests (who, what, at);

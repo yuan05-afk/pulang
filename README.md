@@ -1,6 +1,6 @@
 # <img src="web/public/mark.svg" width="34" alt="" /> Pulang
 
-**Found a pet? Take a photo. Pulang compares it with missing pets and shows the closest ones, right on your phone. Memberships from pet owners help pay for rescue animals.**
+**Found a pet? Take a photo. Pulang compares it with missing pets and shows the closest ones, right on your phone. Owners pay for Pulang to keep watch over their pets, and that helps pay for rescue animals.**
 
 [![Live demo](https://img.shields.io/badge/Live_demo-pulang--pets.vercel.app-000000)](https://pulang-pets.vercel.app/)
 [![Hackathon](https://img.shields.io/badge/Kaggle-PetFinder.my_AI_Fur_Good-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/petfinder-ai-fur-good)
@@ -27,7 +27,8 @@ When a pet goes missing, its photo is shared in many groups and the person who f
 1. **Owners add photos early.** One to three photos, ready before anything goes wrong.
 2. **Finders take one photo.** The photo check hides the room, looks at the animal, and puts the likeliest missing pets first. If nothing is close, it says so.
 3. **The owner decides.** A match is a suggestion. Only the owner can confirm it.
-4. **Memberships fund rescues.** Owners pay about RM10 a month to protect their own pet, and that money helps feed and treat rescue animals. Checking a photo and reporting a missing pet are always free.
+4. **Memberships fund rescues.** Owners pay about RM10 a month for two things: a check of how easily their pet could be found, and an automatic search if it goes missing. About RM9 of it is left for rescue animals. Finding a pet is always free.
+5. **Nothing is wasted.** If nobody has reported a found pet yet, its photo can wait for the owner. A sponsor would pay for each real one.
 
 **Who it's for**
 
@@ -46,10 +47,10 @@ When a pet goes missing, its photo is shared in many groups and the person who f
 | Page | Link | What you can do |
 | --- | --- | --- |
 | Home | [`/`](https://pulang-pets.vercel.app/) | Meet the pets. Point at them or tap them |
-| **Guided try-out** | [`/#/pets?try`](https://pulang-pets.vercel.app/#/pets?try) | No pet needed. Follow Halia, our sample cat, from owner to finder in six steps |
+| **Guided try-out** | [`/#/pets?try`](https://pulang-pets.vercel.app/#/pets?try) | No pet needed. Follow Halia, our sample cat, from owner to finder in seven steps |
 | Check a photo | [`/#/check`](https://pulang-pets.vercel.app/#/check) | Use your own photo, or test ours: four missing pets, one nobody reported and one it gets wrong |
-| My pets | [`/#/pets`](https://pulang-pets.vercel.app/#/pets) | Add a pet, report it missing, and sign in to share the report |
-| Membership | [`/#/join`](https://pulang-pets.vercel.app/#/join) | See where RM10 goes, with a simulated payment |
+| My pets | [`/#/pets`](https://pulang-pets.vercel.app/#/pets) | Add a pet, report it missing, look through found photos, make a poster, and sign in to share the report |
+| Membership | [`/#/join`](https://pulang-pets.vercel.app/#/join) | See what members get and what RM9 pays for, with a simulated payment |
 | How it works | [`/#/how`](https://pulang-pets.vercel.app/#/how) | Follow one photo step by step, see the test results, and see a photo it gets wrong |
 
 **No pet with you?** Press *Try it with a sample pet* on the home page. A guide at the bottom of the screen says what to press next, or presses it for you. It uses the real pages and the real photo check. Halia stays in your browser and is never shared.
@@ -173,6 +174,17 @@ With 694 dogs and 483 cats to choose from. A *perfect* search form, with both br
 - **It does not measure reunions or donations.** No real owner has used Pulang yet.
 - **Speed:** on the development laptop, a first visit to the live site took 5 to 24 seconds to an answer in two tries, nearly all of it a 29 MB download, shown as a percentage. The files are then kept, so the next visit took 2 seconds. Further checks take about 0.8 seconds each in Chrome, and about 1.9 in Safari's engine, which uses one processor thread because its page sometimes crashed with four. Real phones have not been measured.
 
+**The find-me check** tells a member, before the pet is lost, how easily a stranger's photo would find it. Each saved photo should look more like the pet's other photos than like any pet in a crowd of 467 dogs or 395 cats. The levels were set on one group of rescuers and tested on another:
+
+| Level | Dogs: right pet in the first five | Cats: right pet in the first five |
+| --- | --- | --- |
+| Hard to find | 80% [74 to 86] | 74% [67 to 81] |
+| Could be easier | 92% [88 to 95] | 80% [73 to 87] |
+| Easy to find | 93% [90 to 96] | 91% [87 to 95] |
+| *One photo saved, then three* | *80%, then 90%* | *71%, then 82%* |
+
+For dogs, the two upper levels are close, so the check mostly tells hard from the rest.
+
 How to rerun everything: [`model/README.md`](model/README.md). The [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo) repeats this test from a clean start. Its numbers are within about three points of the ones here.
 
 ---
@@ -194,7 +206,9 @@ Hosting has a fixed fee of about RM84 a month, so it costs RM107 per 1,000 users
 
 ## Privacy and trust
 
-- **The photo you check stays on your device.** Only its 192 numbers are sent.
+- **The photo you check stays on your device,** unless you choose to leave it for its owner. Otherwise only its 192 numbers are sent.
+- **Found photos are not public.** Leaving one needs an account. It is shown only to owners missing a similar pet, can be taken back, and is deleted after 30 days.
+- **Fakes don't pay.** A sponsor would pay nothing for a repeated photo, or after three a day from one person.
 - **Pets are private until reported missing.** Even then, a pet is shown only to someone whose photo looks similar.
 - **Sign-in is an emailed code.** No password. The sign-in cookie can't be read by scripts.
 - **Only the owner can change a pet,** and removing it deletes its photos.
@@ -210,12 +224,13 @@ More in [data, models and rights](docs/DATA.md).
 | Part | Status |
 | --- | --- |
 | Photo check in the browser | Working |
-| Accounts, saved pets and shared missing reports | Working |
-| Payments, messages to owners, sponsor alerts | Simulated |
+| Accounts, saved pets, shared missing reports and found photos | Working |
+| Find-me check, automatic search while the site is open, posters | Working |
+| Payments, gifts, sponsors, messages to owners | Simulated |
 | Test on real phones and slow connections | Next |
 | [Kaggle notebook](https://www.kaggle.com/code/yuanmariano/pulang-find-a-lost-pet-from-one-photo), [video](https://youtu.be/8E8XsUU4p9o) and [writeup](docs/WRITEUP.md) | Done |
 
-**Before real use:** sign-in emails from Pulang's own address (the demo uses Neon's shared sender), a way to report misuse, real payments, and a trial with a rescue group.
+**Before real use:** sign-in emails from Pulang's own address (the demo uses Neon's shared sender), a way to report misuse, alerts by email or phone when the site is closed, real payments, and a trial with a rescue group.
 
 ---
 
@@ -268,7 +283,7 @@ Vercel deploys every push to `main`, in Singapore (`sin1`), with `web` as the pr
 | Photo check | ONNX Runtime Web in a web worker: u2netp to find the animal, our retrained DINOv2-small to compare it |
 | Training | PyTorch, on one laptop graphics card |
 | Data | Neon Postgres with pgvector, and Neon Auth, in Singapore |
-| Services | Three small Vercel functions |
+| Services | Four small Vercel functions |
 | Tests | Playwright |
 
 ### Repository layout
@@ -276,7 +291,7 @@ Vercel deploys every push to `main`, in Singapore (`sin1`), with `web` as the pr
 | Path | Contents |
 | --- | --- |
 | `web/src/` | The website and the photo check |
-| `web/api/`, `web/db/` | Sign-in, saved pets, shared search, and database tables |
+| `web/api/`, `web/db/` | Sign-in, saved pets, found photos, shared search, and database tables |
 | `web/tests/` | Browser tests |
 | `model/` | Cropping, training, testing and export |
 | `model/results/` | Test results and training logs |

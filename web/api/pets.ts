@@ -1,4 +1,4 @@
-import { answer, body, id, limit, owner, Refusal, sql, text, vector } from './_shared.js'
+import { answer, body, id, limit, owner, picture, Refusal, sql, text, vector } from './_shared.js'
 
 const MOST = 6
 
@@ -14,10 +14,12 @@ export const POST = answer(async r => {
   const b = await body(r), me = await owner(r); await limit(me, 'save', 20)
   const name = text(b.name, 30), about = text(b.about, 80), area = text(b.area, 40), model = text(b.model, 40), { kind, lost, photos, vectors } = b
   if (!name || (kind !== 'dog' && kind !== 'cat')) throw new Refusal(400, 'Please add a name, and choose cat or dog.')
-  if (!Array.isArray(photos) || !Array.isArray(vectors) || !photos.length || photos.length > 3 || photos.length !== vectors.length || !photos.every(p => typeof p === 'string' && p.length <= 200_000 && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(p))) throw new Refusal(400, 'Please add one to three photos.')
-  const vs = vectors.map(vector), [{ n }] = await sql()`select count(*)::int n from pets where owner = ${me}` as { n: number }[]
+  if (!Array.isArray(photos) || !Array.isArray(vectors) || !photos.length || photos.length > 3 || photos.length !== vectors.length ) throw new Refusal(400, 'Please add one to three photos.')
+  // with "replaces", new photos take the place of an older version of the same pet, in one step
+  const vs = vectors.map(vector), old = b.replaces === undefined ? null : id(b.replaces); photos.forEach(picture)
+  const [{ n }] = await sql()`select count(*)::int n from pets where owner = ${me} and id is distinct from ${old}::uuid` as { n: number }[]
   if (n >= MOST) throw new Refusal(400, `This demo keeps up to ${MOST} pets for each person. Remove one first.`)
-  const [row] = await sql()`with p as (insert into pets (owner, name, kind, about, area, lost, model) values (${me}, ${name}, ${kind}, ${about}, ${area}, ${lost === true}, ${model}) returning id),
+  const [row] = await sql()`with gone as (delete from pets where id = ${old}::uuid and owner = ${me}), p as (insert into pets (owner, name, kind, about, area, lost, model) values (${me}, ${name}, ${kind}, ${about}, ${area}, ${lost === true}, ${model}) returning id),
     f as (insert into pet_photos (pet, n, photo, v) select p.id, x.n - 1, x.photo, x.v::vector from p, unnest(${photos}::text[], ${vs}::text[]) with ordinality x(photo, v, n)) select id from p`
   return { id: row.id }
 })

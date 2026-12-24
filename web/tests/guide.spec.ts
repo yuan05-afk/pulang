@@ -7,11 +7,12 @@ test('a newcomer follows the sample pet from its owner to its finder, only by pr
   await page.goto('/#/'); await page.getByRole('button', { name: 'Try it with a sample pet' }).click()
   await expect(title(page)).toHaveText('Pretend Halia is your cat'); await press(page, 'Use the photos')
   await expect(page.getByRole('button', { name: 'Remove photo 3' })).toBeVisible(slow); await expect(page.getByLabel('Name')).toHaveValue('Halia'); await press(page, 'Save pet')
+  await expect(title(page)).toHaveText('Would a stranger’s photo find Halia?'); await expect(page.locator('.findme')).toContainText('Easy to find'); await expect(page.locator('.findme')).toBeInViewport({ ratio: .9 }); await press(page, 'Next: Halia gets out')
   await expect(title(page)).toHaveText('Oh no, Halia got out'); await page.reload(); await expect(title(page)).toHaveText('Oh no, Halia got out') // a reload keeps your place
   await press(page, 'Report missing'); await expect(page.getByRole('heading', { name: 'Halia is missing' })).toBeVisible(); await expect(page.getByText('Other people can’t see it')).toBeVisible()
   await press(page, 'Check this photo'); await expect(page.locator('.versus-info h2')).toHaveText('Halia', slow); await expect(page.locator('.versus-info .closeness')).toHaveText('Very close match')
   await press(page, 'Tell Halia’s owner'); await expect(page.getByRole('heading', { level: 1 })).toContainText('Halia’s owner has been told')
-  await press(page, 'See membership'); await expect(page.getByText('Simulated payment')).toBeVisible(); await expect(guide(page)).toContainText('Step 6 of 6')
+  await press(page, 'See membership'); await expect(page.getByText('Simulated payment')).toBeVisible(); await expect(guide(page)).toContainText('Step 7 of 7')
   await press(page, 'Finish'); await expect(guide(page)).toHaveCount(0); await page.goto('/#/pets'); await expect(page.getByRole('heading', { name: 'Halia' })).toHaveCount(0)
 })
 
@@ -42,7 +43,7 @@ test('a sample pet stays in the browser, even for someone who is signed in', asy
   await page.route('**/api/session', r => r.fulfill({ json: { email: 'someone@example.com' } }))
   await page.route('**/api/pets*', r => { if (r.request().method() !== 'GET') sent.push(r.request().method()); return r.fulfill({ json: { pets: [], id: 'x' } }) })
   await page.goto('/#/pets?try'); await expect(page.getByText('Signed in as')).toBeVisible(); await press(page, 'Use the photos'); await guide(page).getByRole('button', { name: 'Save pet' }).click(slow)
-  await press(page, 'Report missing'); await expect(page.getByRole('heading', { name: 'Halia is missing' })).toBeVisible()
+  await press(page, 'Next: Halia gets out'); await press(page, 'Report missing'); await expect(page.getByRole('heading', { name: 'Halia is missing' })).toBeVisible()
   await page.locator('.mine').getByRole('button', { name: 'Remove' }).click(); await expect(title(page)).toHaveText('Pretend Halia is your cat'); expect(sent).toEqual([])
 })
 

@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "playwright test app guide && playwright test account"
+    "test": "playwright test app guide fund --fully-parallel && playwright test account"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^5.3.1",

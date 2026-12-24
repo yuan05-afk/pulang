@@ -39,3 +39,10 @@ Every action answers, where the person is looking.
 - Something finished: one short white message (`notify`) with a green tick. Top on laptops, bottom on phones (top while the guide is open). It says what changed and, when useful, what to do next. It leaves after 7 seconds and never covers a form.
 - Something failed: the reason and the next step. Next to the field if there is one, otherwise in a message that stays until it is closed.
 - Something is slow: the button says what it is doing, and long downloads show a percentage.
+
+## Money
+- Say what is free before saying what costs. Finding a pet is always free, and no page suggests a pet is held back.
+- Say who pays, how much, and what is left for rescue animals on the first screen of the home page.
+- Show what money buys in things, not only in ringgit, and link the price source.
+- A paid check shows how it did in our test next to its result ("91 of 100 cats at this level"). Levels use black bars, and green only for the best one.
+- Every payment, gift and sponsor says "simulated" or "made-up" beside it.

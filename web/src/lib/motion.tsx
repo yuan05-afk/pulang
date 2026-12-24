@@ -42,8 +42,8 @@ export function Talk({ lines, children, className = '', hello, side = 'right' }:
   useEffect(() => { if (hello === undefined) return; const t = window.setTimeout(() => say(4200), hello); return () => { clearTimeout(t); clearTimeout(timer.current) } }, [key]) // eslint-disable-line
   useLayoutEffect(() => { // keep the words on the screen
     const b = box.current; if (!open || !b) return
-    const left = b.parentElement!.getBoundingClientRect().left + b.offsetLeft, right = left + b.offsetWidth, w = document.documentElement.clientWidth
-    b.style.setProperty('--fix', `${left < 14 ? 14 - left : right > w - 14 ? w - 14 - right : 0}px`)
+    const left = b.parentElement!.getBoundingClientRect().left + b.offsetLeft, right = left + b.offsetWidth, w = document.documentElement.clientWidth, room = Math.max(14, b.offsetWidth * .17) // it springs a little wider than its size
+    b.style.setProperty('--fix', `${left < room ? room - left : right > w - room ? w - room - right : 0}px`)
   }, [open, at])
   const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') say() }
   const tilt = (e: PointerEvent<HTMLElement>) => {

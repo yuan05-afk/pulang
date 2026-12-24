@@ -49,3 +49,26 @@ test('when the shared list is down, the check still works and says so', async ({
   await page.route('**/api/search', r => r.abort()); await page.goto('/#/check?sample=4')
   await expect(page.locator('.results h1')).toHaveText('No good match yet', { timeout: 40_000 }); await expect(page.getByText('We could not reach the shared list')).toBeVisible()
 })
+
+test('a photo left by one person reaches the owner of a similar pet, and nobody else', async ({ page, browser }, info) => {
+  test.setTimeout(150_000)
+  const sql = neon(env.DATABASE_URL), who = (n: string) => `pulang-${n}-${info.project.name}@example.com`, tour = (n: number) => `public/demo/tour-d768c4324-${n}.jpg`, theirs = info.project.name === 'phone' ? 2 : 4, area = `Damansara ${info.project.name}` // a different photo for each run, because a repeat is not kept
+  await sql`delete from found where owner in (select id::text from neon_auth."user" where email = ${who('finder')})`; await sql`delete from pets where owner in (select id::text from neon_auth."user" where email = ${who('owner')})`
+  // the finder leaves the photo first, then signs in to share it
+  await page.goto('/#/check'); await page.setInputFiles('#photo', tour(theirs)); await expect(page.locator('.results h1')).toBeVisible({ timeout: 40_000 }); const none = page.getByText('None of these is the pet'); if (await none.count()) await none.click()
+  await page.getByLabel('Where did you see it?').fill(area); await page.getByRole('button', { name: 'Leave the photo' }).click(); await page.getByRole('link', { name: 'Sign in so owners can see it' }).click(); await signIn(page, who('finder')); await expect(note(page)).toContainText('The photo you left can now be seen')
+  expect(await sql`select area from found where owner in (select id::text from neon_auth."user" where email = ${who('finder')})`).toEqual([{ area }])
+
+  const other = await (await browser.newContext(info.project.use)).newPage(), at = info.project.use.baseURL
+  await other.goto(`${at}/#/pets`); await other.setInputFiles('input[type=file] >> nth=0', [tour(1), tour(3)]); await expect(other.getByRole('button', { name: 'Remove photo 2' })).toBeVisible({ timeout: 40_000 }); await other.getByLabel('Name').fill('Ginger'); await other.getByRole('button', { name: 'Save pet' }).click()
+  await signIn(other, who('owner')); const seen = () => other.evaluate(async () => (await fetch('/api/found?model=' + Object.keys(localStorage).find(k => k.startsWith('pulang-2'))!.slice(7))).json())
+  expect((await seen()).near).toEqual([]) // not missing yet, so nothing is shown
+  await other.getByRole('button', { name: 'Report missing' }).click(); await other.getByRole('button', { name: 'Look through found photos' }).click(); await expect(other.locator('.sightings li').filter({ hasText: area })).toHaveCount(1, { timeout: 15_000 })
+
+  // changed photos replace the pet, and it stays missing
+  await other.getByRole('button', { name: 'Change photos' }).click(); await other.getByRole('button', { name: 'Remove photo 2' }).click(); await other.getByRole('button', { name: 'Save changes' }).click(); await expect(note(other)).toContainText('Ginger is updated', { timeout: 15_000 }); await expect(other.locator('.mine > li')).toHaveCount(1); await expect(other.getByRole('heading', { name: 'Ginger is missing' })).toBeVisible()
+  expect((await sql`select count(*)::int n from pets where owner in (select id::text from neon_auth."user" where email = ${who('owner')})`)[0].n).toBe(1)
+
+  expect(await (await browser.newContext()).request.get(`${at}/api/found?model=x`).then(r => r.status())).toBe(401)
+  await sql`delete from found where area = ${area}`; await sql`delete from pets where owner in (select id::text from neon_auth."user" where email = ${who('owner')})`
+})

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { failed, ownPhoto, showing, stopGuide, taken, trySample, useGuide } from '../lib/guide'
+import { Leave } from '../lib/Leave'
 import { usePets, useSamples, type Sample } from '../lib/hooks'
 import { Icon } from '../lib/icons'
 import { about, fingerprint, search, useProgress, warmUp, type Match, type Step } from '../lib/model'
@@ -8,7 +9,7 @@ import { openPhoto, shrink } from '../lib/photo'
 import { useStore } from '../lib/store'
 import { Closeness, Photo } from '../lib/ui'
 
-type View = { step: 'start' } | { step: 'busy'; photo: string; now: Step } | { step: 'done'; photo: string; matches: Match[]; checked: number; alone: boolean; ours: boolean } | { step: 'sent'; photo: string; match: Match }
+type View = { step: 'start' } | { step: 'busy'; photo: string; now: Step } | { step: 'done'; photo: string; matches: Match[]; checked: number; alone: boolean; ours: boolean; vector: Float32Array; small: string } | { step: 'sent'; photo: string; match: Match }
 const STEPS: [Step, string][] = [['load', 'Getting ready'], ['find', 'Finding the animal'], ['read', 'Looking at its markings'], ['compare', 'Comparing with missing pets']]
 const TRIALS: [string, string, number[]][] = [['Missing pets', 'Someone reported them. The check should name each one.', [0, 1, 2, 3]], ['Unknown pet', 'Nobody reported this one. It should say so.', [4]], ['A hard photo', 'One the check gets wrong.', [5]]]
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
@@ -28,7 +29,7 @@ export default function Check() {
       const found = await search(vector, mine); if (!live()) return
       setView(v => v.step === 'busy' ? { ...v, now: 'compare' } : v)
       await wait(Math.max(0, 1100 - (performance.now() - t0))); if (!live()) return // long enough to see the scan once
-      morph(() => { showing('done', found.matches, ours?.sample); setView({ step: 'done', photo, ...found, ours: !!ours }); scrollTo({ top: 0, behavior: 'instant' }) })
+      morph(() => { showing('done', found.matches, ours?.sample); setView({ step: 'done', photo, ...found, ours: !!ours, vector, small: shrink(img, 480) }); scrollTo({ top: 0, behavior: 'instant' }) })
     } catch (e) {
       if (!live()) return
       const why = e instanceof Error && e.name === 'PhotoError' ? e.message : 'The photo check could not start. Check your connection and try again.'
@@ -56,13 +57,14 @@ export default function Check() {
       <div className={top ? 'versus' : 'versus alone'}>
         <figure><Photo eager name="query" src={view.photo} alt="The photo you checked" /><figcaption>{view.ours ? 'Sample photo' : 'Your photo'}</figcaption></figure>
         {top ? <figure><Talk lines={[`Is that me? I think that’s me.`, `Tell my human I’m okay!`, `${top.pet.name}. Nice to meet you.`]} side="left"><Photo eager src={top.photo} alt={`${top.pet.name}, ${top.pet.about}`} /></Talk><figcaption>{top.pet.name}</figcaption></figure>
-          : <div className="nomatch"><h2 className="small-title">What you can do now</h2><ul className="ticks"><li><Icon name="check" size={18} />Try a clearer photo, taken from the side</li><li><Icon name="check" size={18} />Ask a vet to scan for a microchip</li><li><Icon name="check" size={18} />Check again tomorrow, because new reports come in</li></ul>
-            <div className="acts"><button className="btn" onClick={again}>Use another photo</button><a className="link" href="#/pets">Is it your pet? Add it</a></div></div>}
+          : <div className="nomatch"><h2 className="small-title">What you can do now</h2><ul className="ticks"><li><Icon name="check" size={18} />Try a clearer photo, taken from the side</li><li><Icon name="check" size={18} />Ask a vet to scan for a microchip</li></ul>
+            <div className="acts"><button className="btn line" onClick={again}>Use another photo</button><a className="link" href="#/pets">Is it your pet? Add it</a></div></div>}
         {top && <div className="versus-info"><Closeness strong={strong} /><h2>{top.pet.name}</h2><p>{about(top.pet)}</p>
           <div className="acts"><button className={strong ? 'btn' : 'btn line'} data-aim={(guide.on === 'pet' && top.pet.sample) || undefined} onClick={() => tell(top)}>Tell {top.pet.name}’s owner</button><button className="link" onClick={again}>Use another photo</button></div></div>}
       </div>
       {rest.length > 0 && <><h2 className="also">Also similar</h2><ol className="others">{rest.map((m, i) => <Rise as="li" key={m.pet.id} delay={i * 70}><Photo src={m.photo} alt={`${m.pet.name}, ${m.pet.about}`} />
         <div><h3>{m.pet.name}</h3><p>{about(m.pet)}</p><Closeness strong={m.level === 'strong'} /><button className="link" onClick={() => tell(m)}>Tell {m.pet.name}’s owner</button></div></Rise>)}</ol></>}
+      {top ? <details className="none"><summary>None of these is the pet</summary><Leave photo={view.small} vector={view.vector} sample={view.ours} /></details> : <Leave photo={view.small} vector={view.vector} sample={view.ours} />}
     </section>
   }
 
@@ -74,7 +76,7 @@ export default function Check() {
 
   return <section className="page check">
     <div className="split top">
-      <div className="words"><h1>Check a photo</h1><p className="lead">Use a clear photo of the whole pet. The photo stays on your device.</p>
+      <div className="words"><h1>Check a photo</h1><p className="lead">Use a clear photo of the whole pet. The photo stays on your device, unless you choose to leave it for its owner.</p>
         <ul className="ticks"><li><Icon name="check" size={18} />A side view shows the most markings</li><li><Icon name="check" size={18} />Daylight is better than flash</li><li><Icon name="check" size={18} />One pet in the photo</li></ul></div>
       <div className={over ? 'drop over' : 'drop'} onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false) }}
         onDrop={e => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) check(f) }}>

@@ -70,11 +70,11 @@ test('the first check shows how far the download is', async ({ page }) => {
 
 test('membership is clearly simulated and can be cancelled', async ({ page }) => {
   await page.goto('/#/join'); await expect(page.getByText('Simulated payment')).toBeVisible()
-  await page.getByText('Vet care for injured strays').click(); await expect(page.locator('.paper-for')).toHaveText('For Vet care for injured strays')
+  await page.getByText('Neutering for stray cats').click(); await expect(page.locator('.paper')).toContainText('14 members like you neuter a stray cat')
   await page.getByRole('button', { name: 'Start membership' }).click()
   await expect(page.getByText('No money moved')).toBeInViewport(); await expect(page.locator('.paper')).toContainText('RM9.00')
   await page.getByRole('button', { name: 'Cancel membership' }).click(); await expect(page.getByRole('button', { name: 'Start membership' })).toBeVisible(); await expect(note(page)).toContainText('Membership cancelled')
-  await page.locator('#owners').fill('200'); await expect(page.locator('.big output')).toHaveText('RM1,800')
+  await page.locator('#owners').fill('200'); await expect(page.locator('.big output')).toHaveText('RM1,800'); await expect(page.locator('.buys li')).toHaveText(['36dogs fed for a month', '36pets vaccinated', '15stray cats neutered'])
 })
 
 test('pets talk when you point at them or tap them, inside the screen', async ({ page, isMobile }) => {
@@ -102,8 +102,8 @@ test('with reduced motion everything is shown at once', async ({ page }) => {
 
 test('no page is wider than the screen and errors stay out of the console', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
-  for (const r of ['', 'check', 'pets', 'join', 'how']) for (const w of [320, 360, 390, 412, 768, 1440]) {
-    await page.setViewportSize({ width: w, height: 800 }); await page.goto('/#/' + r); await page.waitForTimeout(150)
+  for (const r of ['', 'check', 'pets', 'join', 'how']) for (const [i, w] of [320, 360, 390, 412, 768, 1440].entries()) {
+    await page.setViewportSize({ width: w, height: 800 }); if (!i) await page.goto('/#/' + r); await page.waitForTimeout(i ? 150 : 600) // opening the same address again would cancel the photo checker's download, and Safari reports that as an error
     expect((await page.locator('.bar').boundingBox())!.height, `menu at ${w} is at most two rows`).toBeLessThan(120)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${r || 'home'} at ${w}`).toBeLessThanOrEqual(0)
   }

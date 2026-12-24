@@ -1,0 +1,144 @@
+{
+ "dog": {
+  "crowd": 467,
+  "limits": [
+   -0.0403,
+   0.0522
+  ],
+  "levels": {
+   "hard": {
+    "first_five": {
+     "pets": 172,
+     "rate": 0.802,
+     "low": 0.738,
+     "high": 0.86
+    },
+    "first": {
+     "pets": 172,
+     "rate": 0.576,
+     "low": 0.5,
+     "high": 0.645
+    }
+   },
+   "fair": {
+    "first_five": {
+     "pets": 194,
+     "rate": 0.918,
+     "low": 0.876,
+     "high": 0.954
+    },
+    "first": {
+     "pets": 194,
+     "rate": 0.753,
+     "low": 0.691,
+     "high": 0.804
+    }
+   },
+   "easy": {
+    "first_five": {
+     "pets": 330,
+     "rate": 0.927,
+     "low": 0.897,
+     "high": 0.955
+    },
+    "first": {
+     "pets": 330,
+     "rate": 0.806,
+     "low": 0.764,
+     "high": 0.848
+    }
+   }
+  },
+  "photos_saved": {
+   "1": {
+    "pets": 455,
+    "rate": 0.796,
+    "low": 0.758,
+    "high": 0.831
+   },
+   "2": {
+    "pets": 455,
+    "rate": 0.866,
+    "low": 0.835,
+    "high": 0.897
+   },
+   "3": {
+    "pets": 455,
+    "rate": 0.899,
+    "low": 0.87,
+    "high": 0.925
+   }
+  }
+ },
+ "cat": {
+  "crowd": 395,
+  "limits": [
+   -0.0878,
+   0.0126
+  ],
+  "levels": {
+   "hard": {
+    "first_five": {
+     "pets": 143,
+     "rate": 0.741,
+     "low": 0.671,
+     "high": 0.811
+    },
+    "first": {
+     "pets": 143,
+     "rate": 0.545,
+     "low": 0.476,
+     "high": 0.622
+    }
+   },
+   "fair": {
+    "first_five": {
+     "pets": 148,
+     "rate": 0.797,
+     "low": 0.73,
+     "high": 0.865
+    },
+    "first": {
+     "pets": 148,
+     "rate": 0.601,
+     "low": 0.52,
+     "high": 0.676
+    }
+   },
+   "easy": {
+    "first_five": {
+     "pets": 198,
+     "rate": 0.909,
+     "low": 0.869,
+     "high": 0.949
+    },
+    "first": {
+     "pets": 198,
+     "rate": 0.778,
+     "low": 0.722,
+     "high": 0.833
+    }
+   }
+  },
+  "photos_saved": {
+   "1": {
+    "pets": 341,
+    "rate": 0.71,
+    "low": 0.66,
+    "high": 0.76
+   },
+   "2": {
+    "pets": 341,
+    "rate": 0.786,
+    "low": 0.745,
+    "high": 0.827
+   },
+   "3": {
+    "pets": 341,
+    "rate": 0.821,
+    "low": 0.783,
+    "high": 0.859
+   }
+  }
+ }
+}

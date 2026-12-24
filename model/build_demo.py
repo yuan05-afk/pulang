@@ -1,6 +1,6 @@
 """Make the website's demo pets, sample photos and model files.
 
-python build_demo.py <competition.zip> <u2netp.onnx> <export folder: photo-check.onnx, results.json, test_pets.npy>
+python build_demo.py <competition.zip> <u2netp.onnx> <export folder: photo-check.onnx, results.json, test_pets.npy, and crowd.bin and find-me.json from find_me_check.py>
 Demo pets all come from the test group. Names, areas and stories are invented. The output folders are not in git.
 """
 import io, json, pathlib, shutil, sys, zipfile
@@ -59,7 +59,7 @@ for pid, name, kind, about, area, photos in PETS:
     files = [save(pid, k) for k in photos]
     pets.append(dict(id=pid, name=name, kind=kind, about=about, area=area, photos=[f"/demo/{f}" for f in files], lost=True))
     for f in files: vectors.append(dict(pet=pid, photo=f"/demo/{f}")); V.append(vector(f))
-V = np.array(V, np.float32); V.tofile(demo / "gallery.bin"); shutil.copy(f"{src}/photo-check.onnx", models / "photo-check.onnx"); shutil.copy(cutter, models / "find-animal.onnx")
+V = np.array(V, np.float32); V.tofile(demo / "gallery.bin"); [shutil.copy(f"{src}/{f}", demo / f) for f in ("crowd.bin", "find-me.json")]; shutil.copy(f"{src}/photo-check.onnx", models / "photo-check.onnx"); shutil.copy(cutter, models / "find-animal.onnx")
 json.dump(dict(dim=V.shape[1], cuts={k: res["cuts"][n] for k, n in (("dog", "Dogs"), ("cat", "Cats"))}, lead={k: res["lead"][n] for k, n in (("dog", "Dogs"), ("cat", "Cats"))}, pets=pets, vectors=vectors), open(demo / "pets.json", "w"))
 
 samples, check, by = [], [], {p["id"]: p for p in pets}

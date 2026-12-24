@@ -3,6 +3,7 @@ import { Guide, startPet } from './lib/guide'
 import { morph } from './lib/motion'
 import { Notice } from './lib/notice'
 import { openAccount, useStore } from './lib/store'
+import { useKeepWatch } from './lib/watch'
 import Home from './pages/Home'
 import Check from './pages/Check'
 import MyPets from './pages/MyPets'
@@ -39,6 +40,7 @@ export default function App() {
   const { mine } = useStore()
   useEffect(() => { const f = () => { if (location.hash === '#/pets?try') { history.replaceState(null, '', '#/pets'); startPet(mine) } }; f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [mine]) // a link that starts the guide
   useEffect(() => { openAccount() }, [])
+  useKeepWatch()
   const Page = PAGES[at]
   return <>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus() }}>Skip to content</a>
