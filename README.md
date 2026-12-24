@@ -91,7 +91,7 @@ The numbers are compared with every missing pet. Up to five are shown. "Very clo
 Live captures from [pulang-pets.vercel.app](https://pulang-pets.vercel.app/).
 
 <p align="center">
-  <img src="docs/images/guide.jpg" width="880" alt="Membership page with the guide open at step 6 of 6, explaining that RM9 of each RM10 is left for care" /><br/>
+  <img src="docs/images/guide.jpg" width="880" alt="Membership page with the guide open at step 7 of 7, explaining that RM9 of each RM10 is left for care" /><br/>
   <sub>New visitors can follow a sample pet through the whole site. The dark bar says what to do next.</sub>
 </p>
 
@@ -115,30 +115,39 @@ Live captures from [pulang-pets.vercel.app](https://pulang-pets.vercel.app/).
 <tr>
 <td width="50%" valign="top">
 
-<strong>3. Keep your pets ready</strong><br/>
-<img src="docs/images/my-pets.jpg" width="420" alt="My pets page showing Commander reported missing" /><br/>
-<sub>Without an account, pets stay in the browser. After signing in with an emailed code, a missing pet can be found from any device. Every action is confirmed on screen.</sub>
+<strong>3. Know that your pet can be found</strong><br/>
+<img src="docs/images/find-me.jpg" width="420" alt="My pets page: Commander is rated easy to find after a comparison with 467 other dogs" /><br/>
+<sub>For members. The photos are compared with hundreds of other pets before anything goes wrong. If one photo is weak, the site says which.</sub>
 
 </td>
 <td width="50%" valign="top">
 
-<strong>4. Membership</strong><br/>
-<img src="docs/images/membership.jpg" width="420" alt="Membership page with a kitten sitting on a receipt that shows how RM10 is split" /><br/>
-<sub>The receipt shows the payment fee and what is left for care before anyone pays.</sub>
+<strong>4. If it goes missing</strong><br/>
+<img src="docs/images/my-pets.jpg" width="420" alt="Commander reported missing, with a found photo that looks like him and a poster ready to save" /><br/>
+<sub>Photos left by finders are compared with your pet, and a poster is one press away. After signing in with an emailed code, a missing pet can be found from any device.</sub>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<strong>5. How often is it right?</strong><br/>
-<img src="docs/images/results.jpg" width="420" alt="Test results on How it works, comparing colour only, a ready-made model and our photo check" /><br/>
-<sub>The real test results are on the site, next to a photo the check gets wrong.</sub>
+<strong>5. Membership</strong><br/>
+<img src="docs/images/membership.jpg" width="420" alt="Membership page with a kitten sitting on a receipt that shows how RM10 is split" /><br/>
+<sub>The receipt shows the payment fee and what is left for care before anyone pays, and how many members it takes to feed a dog.</sub>
 
 </td>
 <td width="50%" valign="top">
 
-<strong>6. On a phone</strong><br/>
+<strong>6. How often is it right?</strong><br/>
+<img src="docs/images/results.jpg" width="420" alt="Test results on How it works, comparing colour only, a ready-made model and our photo check" /><br/>
+<sub>The real test results are on the site, next to a photo the check gets wrong.</sub>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+<strong>7. On a phone</strong><br/>
 <img src="docs/images/phone-home.jpg" width="180" alt="Home page on a phone" />
 <img src="docs/images/phone-match.jpg" width="180" alt="A match on a phone" /><br/>
 <sub>Built for the street, where a finder has one hand free.</sub>

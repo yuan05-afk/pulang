@@ -11,7 +11,7 @@
 
 ## The problem
 
-A lost pet's photo is posted in many groups. The person who finds the pet may never see any of them. Meanwhile rescuers depend on one-time appeals, and food and vet bills arrive every month.
+A lost pet's photo is posted in many groups, but the person who finds the pet may never see it. Meanwhile rescuers depend on one-time appeals, and food and vet bills arrive every month.
 
 Pulang joins the two. Owners pay for something they want, a pet that can be found, and that money goes to rescue animals.
 
@@ -60,9 +60,9 @@ The first check downloads about 29 MB.
 | **Our photo check** | **89%** (86 to 91) | **83%** (80 to 86) |
 | *A perfect form, copied word for word from the listing* | *75%* | *92%* |
 
-No finder could fill in that last form, but it beats us on cats. Asking one or two easy questions beside the photo is therefore our next step.
+No finder could fill in that last form, but it beats us on cats. So our next step is to ask one or two easy questions beside the photo.
 
-The public notebook repeats these tests on Kaggle. Its numbers are within about three points of the ones here.
+The public notebook repeats these tests on Kaggle, within about three points of these numbers.
 
 **The paid feature is a model result too.** The find-me check asks whether each of a pet's photos looks more like its other photos than like about 400 other pets. It then names the weakest photo. We set its levels on one group and tested them on another:
 
@@ -73,9 +73,9 @@ The public notebook repeats these tests on Kaggle. Its numbers are within about 
 
 More photos help too: dogs went from 80% with one saved photo to 90% with three, and cats from 71% to 82%.
 
-**When it may say "very close". False hope is the worst mistake here. That label needs a high score *and* a clear lead over every other pet. In the hardest case, the right pet is not stored but its closest double is. The usual limit would then call the wrong pet "very close" for 64% of dogs and 60% of cats. Our rule brings that to 11% and 9%. The price is that only 48% of right dogs and 39% of right cats earn the label; others can still appear as "similar". Our target for wrong labels is 5%, so this still needs work.
+**When it may say "very close".** False hope is the worst mistake here. That label needs a high score *and* a clear lead over every other pet. In the hardest case, the right pet is not stored but its closest double is. The usual limit would then call the wrong pet "very close" for 64% of dogs and 60% of cats. Our rule brings that to 11% and 9%. The price: only 48% of right dogs and 39% of right cats earn the label; others can still appear as "similar". Our target for wrong labels is 5%, so this still needs work.
 
-**Limits.** Many photos of one pet were taken on the same day, so a pet lost for months will be harder. Lookalikes are the main weakness, and plain brown dogs did worst (79%). The test measures finding the right photo, not reunions or donations.
+**Limits.** Many photos of one pet are from the same day, so a pet lost for months will be harder. Lookalikes are the main weakness, and plain brown dogs did worst (79%). The test measures finding the right photo, not reunions or donations.
 
 ## The product
 
@@ -105,13 +105,13 @@ What it costs to run each month:
 | Hosting and database | RM107 | RM16 |
 | **Model inference** | **RM0** | **RM0** |
 
-Inference costs us nothing because there is no model server: the visitor's phone does the work. The price is the 29 MB download, which is counted in hosting. Hosting has a fixed fee of US$20 a month, so a small site keeps little. The middle forecast covers its costs from about 590 users. Wages, tax and PetFinder.my's own share are not included.
+Inference costs us nothing because there is no model server: the visitor's phone does the work. The 29 MB download is counted in hosting, which has a fixed fee of US$20 a month, so a small site keeps little. The middle forecast covers its costs from about 590 users. Wages, tax and PetFinder.my's own share are not included.
 
 The least certain number is how many users will pay. We did not raise the forecast for the new member features, because no owner has tested them yet.
 
 ## What we would do next
 
-1. Ask the finder one or two easy questions, such as fur length, and use them beside the photo.
+1. Ask the finder easy questions, such as fur length.
 2. Collect photos of the same pets months apart, with their owners' permission.
 3. Run a small trial with one rescue group and count real payments and reunions.
 
